@@ -1,0 +1,929 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<base href="/p/recado-papai-noel/quiz/">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vídeo do Papai Noel com o nome do seu filho | Prévia grátis</title>
+<meta name="description" content="O Papai Noel chama a criança pelo nome, mostra a foto no Livro Mágico e fala das conquistas do ano. Responda 5 perguntas e veja a prévia grátis.">
+<meta property="og:title" content="O Papai Noel vai chamar o seu filho pelo nome 🎅">
+<meta property="og:description" content="Vídeo personalizado do Papai Noel. Veja a prévia grátis antes de pagar.">
+<meta property="og:image" content="https://recado.mundocentral.online/media/recado/v2/s1-ola.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Dancing+Script:wght@600;700&family=Mountains+of+Christmas:wght@700&family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{background:#f7f6f3;color:#16202e;font:500 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.topo{background:#f7f6f3}
+.cab{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;max-width:560px;margin:0 auto;padding:12px 12px 8px}
+.barra{flex:1;height:12px;background:#e9e2d6;border-radius:99px;overflow:hidden}
+.barra i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(180deg,#34c46a,#1e9b4f);box-shadow:inset 0 3px 0 rgba(255,255,255,.35);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.voltar{width:40px;height:40px;flex:none;border:0;background:transparent;font-size:30px;line-height:1;cursor:pointer;color:#16202e;border-radius:50%}
+.voltar:disabled{visibility:hidden}
+.logo{font:700 26px/1 "Dancing Script",cursive;color:#9b1c1c}
+.cont{min-width:34px;text-align:right;font:800 12px system-ui;color:#8a8478;white-space:nowrap}
+main{max-width:560px;margin:0 auto;padding:8px 18px 14px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:center}
+main>.tela{width:100%}
+.tela{animation:entra .38s cubic-bezier(.2,.8,.2,1)}
+@keyframes entra{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align:center;margin:14px 0 6px;letter-spacing:-.02em;text-wrap:balance}
+.sub{text-align:center;color:#6b665c;font-size:15px;margin:0 0 20px;text-wrap:balance}
+.campo{width:100%;font:600 19px "Plus Jakarta Sans",system-ui;padding:16px 18px;border-radius:16px;border:2px solid #e2ddd3;background:#fff;color:#16202e;outline:none}
+.campo:focus{border-color:#d62839;box-shadow:0 0 0 4px rgba(214,40,57,.12)}
+.rot{display:block;font:700 14px system-ui;color:#4b463d;margin:18px 0 8px;text-align:center}
+.gen{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;background:#fff;border:2px solid #ebe6dc;border-radius:16px;padding:15px 16px;font:700 16px "Plus Jakarta Sans",system-ui;color:#16202e;cursor:pointer;margin-bottom:10px;transition:border-color .15s,transform .15s}
+.op:active{transform:scale(.98)}
+.op .bola{width:22px;height:22px;border-radius:50%;border:2px solid #cfc8bb;flex:none;display:grid;place-items:center;font-size:13px;color:#fff}
+.op.on{border-color:#d62839;background:#fff6f6}.op.on .bola{background:#d62839;border-color:#d62839}
+.op.on .bola:after{content:"✓"}
+.gen .op{justify-content:center;margin:0}
+.chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+.chip{border:2px solid #ebe6dc;background:#fff;border-radius:999px;padding:11px 16px;font:700 15px "Plus Jakarta Sans",system-ui;color:#16202e;cursor:pointer}
+.chip.on{border-color:#d62839;background:#d62839;color:#fff}
+.chips.grade{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.chips.grade .chip{display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:11px 8px;min-height:58px;font-size:14.5px;line-height:1.2;text-wrap:balance}
+.idades{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.idades .chip{padding:13px 4px}
+.pular{display:block;margin:16px auto 0;background:none;border:0;color:#8a8478;font:700 14px system-ui;text-decoration:underline;cursor:pointer}
+.voz{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #ebe6dc;border-radius:16px;padding:10px 14px;margin-top:16px}
+.voz button{width:44px;height:44px;border-radius:50%;border:0;background:#d62839;color:#fff;font-size:17px;cursor:pointer;flex:none}
+.voz .ondas{flex:1;min-width:90px;display:flex;gap:3px;align-items:center;height:28px}
+.voz .ondas i{display:block;flex:1;min-width:2px;background:#e7a3a9;border-radius:3px;height:30%}
+.voz.toca .ondas i{animation:onda .6s ease-in-out infinite alternate;background:#d62839}
+@keyframes onda{to{height:100%}}
+.voz small{color:#6b665c;font-weight:700;flex:0 1 120px;font-size:13px;line-height:1.25}
+.img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:top;border-radius:22px;display:block;box-shadow:0 18px 40px rgba(30,20,10,.18)}
+.selo{display:inline-flex;align-items:center;gap:6px;background:#e6f6ea;color:#1f7a2e;font:800 13px system-ui;padding:7px 13px;border-radius:999px;margin:16px auto 0}
+.centro{text-align:center}
+.foto{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#fff;border:2px dashed #d9d2c4;border-radius:20px;padding:26px;cursor:pointer;text-align:center;color:#6b665c;font-weight:700}
+.foto img{width:150px;height:170px;object-fit:cover;border-radius:12px}
+.priv{font-size:13px;color:#8a8478;text-align:center;margin-top:10px}
+.cert{position:relative;padding:12px;background:repeating-linear-gradient(-45deg,#d32f2f 0 9px,#fff 9px 18px);box-shadow:0 18px 40px rgba(30,20,10,.18);max-width:400px;margin:0 auto}
+.cert .pa{position:relative;background:radial-gradient(120% 90% at 50% 30%,#fffdf6,#f6ecd2);border:2px solid #e3c98a;padding:22px 16px 112px;text-align:center;color:#3b2a12;font-family:"Baloo 2",system-ui,sans-serif;overflow:hidden}
+.cert .az{position:absolute;top:4px;width:62px}.cert .az.e{left:4px}.cert .az.d{right:4px;transform:scaleX(-1)}
+.cert .pn{font:600 17px/1 "Baloo 2",system-ui;color:#a8741a;margin:6px 0 0}
+.cert h3{font:800 27px/1.1 "Baloo 2",system-ui;color:#b71c1c;margin:8px 0 10px}
+.cert .faixa{display:inline-block;background:#388e3c;color:#fff;font:800 15px/1 "Baloo 2",system-ui;padding:9px 18px 7px;border-radius:4px;margin:0 0 12px}
+.cert p{font:600 16px/1.35 "Baloo 2",system-ui;margin:2px 0}
+.cert .n{font:800 46px/1.05 "Baloo 2",system-ui;color:#b71c1c;margin:6px auto 6px;padding-bottom:6px;border-bottom:2px solid rgba(168,116,26,.45);max-width:80%;word-break:break-word}
+.cert .rod{display:flex;align-items:center;justify-content:space-between;margin:14px 6px 0}
+.cert .ass{position:relative;text-align:center;font:700 19px/1 "Baloo 2",system-ui;color:#1d3a8a;border-bottom:1.5px solid #7a4b12;padding:0 8px 4px}
+.cert .ass small{position:absolute;left:0;right:0;top:100%;margin-top:3px;font:600 11px "Baloo 2",system-ui;color:#7a4b12}
+.cert .sl{flex:none;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff1b8,#e3b23c 58%,#a8741a);color:#5a1a0a;display:grid;place-items:center;font:800 11px/1.15 "Baloo 2",system-ui;box-shadow:0 0 18px rgba(255,210,90,.7);transform:rotate(-8deg)}
+.cert .sl b{display:block;color:#7a1414;font-size:15px}
+.cert .bx{position:absolute;bottom:4px;height:104px;object-fit:contain}.cert .bx.noel{left:6px}.cert .bx.pres{left:50%;transform:translateX(-50%);height:70px}.cert .bx.rena{right:6px;height:96px}
+.gratis{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:14px}
+.gratis s{color:#9a948a;font-weight:700}.gratis b{background:#d62839;color:#fff;font:800 13px system-ui;padding:6px 12px;border-radius:999px}
+.telas{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.telas div{background:#fff;border-radius:14px;padding:12px 4px;text-align:center;font:700 13px system-ui;color:#4b463d}.telas span{display:block;font-size:24px}
+.pres{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.pr{background:#fff;border:2px solid #ebe6dc;border-radius:16px;padding:8px 4px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px/1.2 "Plus Jakarta Sans",system-ui;color:#16202e}.pr img{width:64px;height:64px;object-fit:contain}.pr.on{border-color:#d62839;background:#fff6f6}
+.cores{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.cor{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #ddd6c8;cursor:pointer}.cor.on{box-shadow:0 0 0 3px #d62839}
+.anel{width:150px;height:150px;margin:40px auto 18px;position:relative}
+.anel svg{transform:rotate(-90deg)}.anel b{position:absolute;inset:0;display:grid;place-items:center;font:800 30px system-ui}
+.passos-load{max-width:330px;margin:0 auto;list-style:none;padding:0}
+.passos-load li{padding:7px 0;color:#a39c90;font-weight:700;transition:color .3s}.passos-load li.ok{color:#1f7a2e}.passos-load li.ok:before{content:"✓ "}
+.pronto{display:block;width:max-content;margin:4px auto 10px}
+.palco{position:relative;height:min(calc(100svh - 290px),680px);min-height:420px;aspect-ratio:9/16;max-width:100%;margin:0 auto;--u:2.36px;border-radius:22px;overflow:hidden;background:#0b1830;box-shadow:0 24px 50px rgba(12,24,49,.3)}
+.palco canvas{width:100%;height:100%;display:block}
+.play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:rgba(255,255,255,.95);color:#d62839;font-size:32px;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.4);padding-left:6px}
+.cadeado{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:calc(var(--u)*7);gap:0;overflow:hidden;color:#fff;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:linear-gradient(180deg,rgba(90,0,15,.55),rgba(60,0,10,.78));cursor:pointer;animation:entra .6s}
+.cadeado .faixa-b{display:inline-flex;align-items:center;gap:6px;background:#d62839;color:#fff;font:900 12.5px system-ui;letter-spacing:.08em;padding:7px 14px;border-radius:999px;margin-bottom:16px;box-shadow:0 6px 16px rgba(214,40,57,.5)}
+.cadeado .tranca{width:92px;height:92px;border-radius:50%;background:#d62839;border:4px solid #fff;display:grid;place-items:center;font-size:42px;margin-bottom:14px;box-shadow:0 0 0 10px rgba(214,40,57,.3),0 14px 30px rgba(0,0,0,.4);animation:tranca 1.8s ease-in-out infinite}
+.cadeado>*{flex:none;max-width:100%}
+.cadeado .faixa-b{font-size:clamp(10px,calc(var(--u)*4.4),12.5px);padding:calc(var(--u)*1.8) calc(var(--u)*4.4);margin-bottom:calc(var(--u)*5);white-space:nowrap}
+.cadeado .tranca{width:clamp(56px,calc(var(--u)*27),92px);height:clamp(56px,calc(var(--u)*27),92px);font-size:clamp(26px,calc(var(--u)*12),42px);margin-bottom:calc(var(--u)*5);box-shadow:0 0 0 calc(var(--u)*2.8) rgba(214,40,57,.3),0 14px 30px rgba(0,0,0,.4)}
+.cadeado p{font-size:clamp(15px,calc(var(--u)*7),21px)!important}
+.cadeado small{font-size:clamp(11px,calc(var(--u)*4.6),13.5px)!important}
+.cadeado .abrir{font-size:clamp(13px,calc(var(--u)*5.4),16px)!important;padding:calc(var(--u)*3.6) calc(var(--u)*5.5)!important;margin-top:calc(var(--u)*6)!important;white-space:nowrap}
+@keyframes tranca{0%,100%{transform:scale(1) rotate(0)}10%{transform:scale(1.06) rotate(-8deg)}20%{transform:scale(1.06) rotate(8deg)}30%{transform:scale(1) rotate(0)}}
+.cadeado p{font:800 21px/1.25 system-ui;margin:0;text-wrap:balance}
+.cadeado small{display:block;margin-top:8px;opacity:.9;font:600 13.5px system-ui}
+.cadeado .abrir{margin-top:18px;background:#fff;color:#b3172a;border:0;border-radius:999px;padding:14px 22px;font:900 16px "Plus Jakarta Sans",system-ui;box-shadow:0 5px 0 #f1b7bd,0 12px 26px rgba(0,0,0,.35);cursor:pointer;animation:pulo 2.2s ease-in-out infinite}
+.oferta{background:#fff;border-radius:22px;padding:20px 18px;margin-top:18px;box-shadow:0 14px 34px rgba(30,20,10,.1)}
+.oferta h2{font:800 20px system-ui;margin:0 0 2px}
+.oferta .meta{color:#6b665c;font-size:14px;margin-bottom:12px}
+.oferta ul{list-style:none;padding:0;margin:0 0 6px}.oferta li{padding:5px 0 5px 26px;position:relative;font-size:15px}
+.oferta li:before{content:"✓";position:absolute;left:2px;color:#1f7a2e;font-weight:900}
+.preco{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px}.preco s{color:#9a948a;font-weight:700}.preco b{font:900 34px system-ui;color:#16202e}
+.preco em{font-style:normal;background:#fdecee;color:#d62839;font:800 12px system-ui;padding:5px 10px;border-radius:999px}
+.mais{font-size:14px;color:#4b463d;margin:6px 0 0}
+.rodape{padding:6px 18px calc(22px + env(safe-area-inset-bottom))}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:524px;margin:0 auto;border:0;border-radius:999px;background:#d62839;color:#fff;font:800 18px "Plus Jakarta Sans",system-ui;padding:18px 22px;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(214,40,57,.32);transition:opacity .2s,transform .15s}
+.btn:active{transform:scale(.98)}.btn:disabled,.btn.off{opacity:.45;box-shadow:none;cursor:default}
+.dica{text-align:center;color:#d62839;font:800 14px system-ui;margin:10px 0 0;min-height:0}
+.treme{animation:treme .4s}@keyframes treme{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.erro{color:#d62839;font:700 14px system-ui;text-align:center;margin-top:10px;min-height:20px}
+.hp{position:absolute;left:-5000px;width:1px;height:1px;opacity:0}
+.confete{position:fixed;inset:0;pointer-events:none;z-index:9}
+.urg{background:#167a3e;color:#fff;text-align:center;padding:9px 12px;font:800 13.5px/1.35 "Plus Jakarta Sans",system-ui}
+.urg b{color:#f5c04a}.urg .rel{display:inline-block;background:rgba(0,0,0,.22);padding:2px 9px;border-radius:8px;margin-left:6px;font-variant-numeric:tabular-nums}
+.sugs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tela .sugs .chip{padding:10px 15px;font-size:15px;animation:none}
+.aviso-nome{color:#1e7d46;font:700 13.5px/1.4 system-ui;margin-top:8px;text-align:left}.aviso-nome.fora{color:#8a5a00}
+.res{display:flex;gap:12px;align-items:center;background:#fff;border:1.5px solid #ebe6dc;border-radius:18px;padding:10px 12px;margin:0 0 14px;text-align:left;animation:pop .4s both}
+.res video{width:58px;height:86px;border-radius:12px;object-fit:cover;flex:none;background:#3a0a14;box-shadow:0 0 0 3px #1b1b1b}
+.res b{display:block;font:800 14px "Plus Jakarta Sans",system-ui;margin-bottom:2px}
+.res ul{list-style:none;margin:0;padding:0;font-size:13px;color:#4b463d;line-height:1.5}
+.res li{position:relative;padding-left:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+.res li:before{content:"✓";position:absolute;left:0;top:2px;width:15px;height:15px;border-radius:50%;background:#1e9b4f;color:#fff;font:900 9px/15px system-ui;text-align:center}
+.ops2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.ops2 .op{justify-content:center;text-align:center;margin:0;padding:15px 8px}
+.op .em{font-size:28px;flex:none}.op.grande{justify-content:flex-start;gap:14px;padding:18px 16px;font-size:16.5px;line-height:1.3}
+.mais{display:block;margin:16px auto 0;background:none;border:0;color:#1e7d46;font:800 15px system-ui;text-decoration:underline;cursor:pointer}
+/* ── jeito de brinquedo (27/11/2026, modelo do dono): botões com relevo que entram pulando, Papai Noel em vídeo no alto ── */
+.op,.chip,.pr,.plano,.extra,.qtd{box-shadow:0 4px 0 #e3ddd2;transition:transform .08s,box-shadow .08s,border-color .15s,background .15s}
+.op:active,.chip:active,.pr:active,.plano:active,.extra:active,.qtd:active{transform:translateY(3px);box-shadow:0 1px 0 #e3ddd2}
+.op.on,.chip.on,.pr.on,.plano.on,.qtd.on{box-shadow:0 4px 0 #f1b7bd}
+.tela .op,.tela .chip,.tela .pr,.tela .plano,.tela .extra,.tela .qtd{animation:pop .42s cubic-bezier(.2,.9,.3,1.3) both}
+.tela .chip:nth-child(2),.tela .pr:nth-child(2),.tela .op:nth-child(2),.tela .plano:nth-of-type(2),.tela .qtd:nth-of-type(2),.tela .extra:nth-of-type(2){animation-delay:.05s}
+.tela .chip:nth-child(3),.tela .pr:nth-child(3),.tela .qtd:nth-of-type(3),.tela .extra:nth-of-type(3){animation-delay:.1s}
+.tela .chip:nth-child(n+4),.tela .pr:nth-child(n+4),.tela .extra:nth-of-type(n+4){animation-delay:.15s}
+.noel.grande{height:min(32vh,270px)}
+@keyframes pop{from{opacity:0;transform:scale(.86) translateY(10px)}to{opacity:1;transform:none}}
+.noel{display:block;height:min(26vh,220px);aspect-ratio:4/5;max-width:100%;margin:0 auto 8px;border-radius:22px;object-fit:cover;background:#3a0a14;box-shadow:0 10px 24px rgba(60,10,20,.18);animation:pop .45s cubic-bezier(.2,.9,.3,1.3) both}
+.btn{box-shadow:0 5px 0 #a01b29;transition:transform .08s,box-shadow .08s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #a01b29}
+.btn.pula:not(:disabled):not(.off){animation:pulo 2.4s ease-in-out infinite}
+@keyframes pulo{0%,82%,100%{transform:none}88%{transform:translateY(-5px) scale(1.02)}94%{transform:translateY(0) scale(.99)}}
+.btn.verde{background:#1e7d46;box-shadow:0 5px 0 #135630}.btn.verde:active{box-shadow:0 1px 0 #135630}
+/* ── planos, crianças, adicionais, dados, Pix ── */
+.plano{position:relative;display:block;width:100%;text-align:left;background:#fff;border:2px solid #ebe6dc;border-radius:20px;padding:18px 18px 16px;margin:0 0 16px;cursor:pointer;font:inherit;color:#16202e}
+.plano.on{border-color:#d62839;background:#fffafa}
+.plano .tag{position:absolute;top:-12px;right:16px;background:#1e7d46;color:#fff;font:800 12px system-ui;padding:5px 11px;border-radius:999px}
+.plano h3{font:800 19px/1.2 "Plus Jakarta Sans",system-ui;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.plano h3 .bola,.extra .bola,.qtd .bola{width:24px;height:24px;border-radius:50%;border:2px solid #cfc8bb;flex:none;display:grid;place-items:center;font-size:13px;color:#fff;margin-left:auto}
+.plano.on .bola,.qtd.on .bola{background:#d62839;border-color:#d62839}.plano.on .bola:after,.extra.on .bola:after,.qtd.on .bola:after{content:"✓"}
+.plano p{margin:0;color:#6b665c;font-size:14.5px}
+.plano ul{list-style:none;padding:0;margin:8px 0 0}.plano li{padding:3px 0 3px 24px;position:relative;font-size:14.5px}
+.plano li:before{content:"✓";position:absolute;left:2px;color:#1f7a2e;font-weight:900}.plano li.nao{color:#a39c90}.plano li.nao:before{content:"–";color:#c9c2b6}
+.plano .pr2{display:flex;align-items:baseline;gap:8px;margin-top:10px}.plano .pr2 s{color:#9a948a;font-weight:700;font-size:14px}.plano .pr2 b{font:900 26px system-ui;color:#d62839}
+.espera{text-align:center}.espera .grande{font-size:54px;line-height:1;margin:0 0 6px;display:block;animation:pop .5s both}
+.compara{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 6px;text-align:left}
+.compara div{background:#fff;border-radius:16px;padding:14px;font-size:13.5px;border:2px solid #ebe6dc}.compara div.bom{border-color:#1e7d46;background:#f3fbf6}
+.compara b{display:block;font-size:15px;margin-bottom:4px}
+.link-nao{display:block;margin:14px auto 0;background:none;border:0;color:#8a8478;font:700 14px system-ui;text-decoration:underline;cursor:pointer}
+.qtd{display:flex;align-items:center;gap:14px;width:100%;background:#fff;border:2px solid #ebe6dc;border-radius:18px;padding:16px;margin:0 0 12px;cursor:pointer;font:inherit;color:#16202e;text-align:left}
+.qtd.on{border-color:#d62839;background:#fffafa}.qtd .ic{font-size:24px;letter-spacing:-6px;min-width:64px}.qtd b{display:block;font-size:16.5px}.qtd small{color:#6b665c;font-size:13.5px}
+.extra{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:start;width:100%;background:#fff;border:2px solid #ebe6dc;border-radius:20px;padding:12px;margin:0 0 14px;cursor:pointer;font:inherit;color:#16202e;text-align:left}
+.extra.on{border-color:#1e7d46;background:#f6fcf8;box-shadow:0 4px 0 #b9dfc8}.extra.on .bola{background:#1e7d46;border-color:#1e7d46}
+.extra img,.extra .ico{display:block;width:104px;height:104px;border-radius:14px;object-fit:cover}
+.extra .ico{display:grid;place-items:center;font-size:44px;background:linear-gradient(135deg,#fdecee,#eaf6ee)}
+.extra .tx{padding:0;min-width:0}.extra b{display:block;font-size:15.5px;line-height:1.25}.extra p{margin:4px 0 8px;color:#6b665c;font-size:13.5px;line-height:1.35}
+.extra .pe{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 10px;border-top:1px solid #f0ebe2;padding-top:8px;font-weight:800;font-size:14.5px}
+.extra .pp{display:inline-flex;align-items:baseline;gap:7px;white-space:nowrap}.extra .pp s{color:#9a948a;font-weight:600;font-size:13px}.extra .pp em{font-size:18px}
+.extra .ad{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;margin-left:auto}.extra .ad .bola{margin-left:0}.extra .pe em{font-style:normal;color:#1e7d46}
+.resumo{background:#fff;border-radius:18px;padding:14px 16px;margin:0 0 6px;border:2px solid #ebe6dc}
+.resumo .rt{display:flex;justify-content:space-between;margin:0 0 8px;font:800 12.5px system-ui;letter-spacing:.08em;text-transform:uppercase;color:#4b463d}.resumo .rt span{color:#1e7d46;letter-spacing:0;text-transform:none}
+.resumo .vl{white-space:nowrap}.resumo .vl s{color:#9a948a;font-size:12.5px;margin-right:6px}
+.resumo .sub2{border-top:1px dashed #e6dfd3;margin-top:6px;padding-top:8px!important}.resumo .desc{color:#1e7d46;font-weight:800}
+.resumo .tot em{font-style:normal;background:#e7f4ec;color:#1e7d46;font:800 12px system-ui;padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.resumo .avista{margin:0;text-align:right;color:#8a8478;font-size:12.5px}
+.resumo div{display:flex;justify-content:space-between;gap:10px;font-size:14.5px;padding:3px 0}.resumo .tot{border-top:1px solid #f0ebe2;margin-top:6px;padding-top:9px;font-weight:800;font-size:17px}.resumo .tot span:last-child{color:#d62839}
+.campos label{display:block;font:700 13.5px system-ui;color:#4b463d;margin:12px 0 6px}
+.campos .campo{font-size:17px;padding:14px 16px}
+.campos .campo.err{border-color:#d62839}.campos .msg{color:#d62839;font:700 12.5px system-ui;margin-top:4px}
+.erro a{color:#d62839}
+.seguro{display:flex;justify-content:center;align-items:center;gap:8px;color:#6b665c;font:700 13px system-ui;margin-top:10px}
+.ck{background:#fff;border:1px solid #ebe6dc;border-radius:20px;padding:18px 16px;margin:0 0 14px;box-shadow:0 2px 10px rgba(30,20,10,.04)}
+.ck-h{display:flex;align-items:center;gap:10px;margin:0 0 4px;font:800 13px system-ui;letter-spacing:.1em;text-transform:uppercase;color:#16202e}
+.ck-h i{font-style:normal;display:grid;place-items:center;width:26px;height:26px;border-radius:8px;background:#16202e;color:#fff;font:800 13.5px system-ui;letter-spacing:0}
+.ck .campos label{margin-top:14px}
+.ck-pix{display:flex;align-items:center;gap:12px;border:2px solid #1e7d46;background:#f3fbf6;border-radius:16px;padding:12px 14px;margin:12px 0}
+.ck-pix .lg{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:#32bcad;color:#fff;flex:none}
+.ck-pix b{display:block;font-size:16px}.ck-pix small{color:#5d6862;font-size:13px}
+.ck-pix .ok{margin-left:auto;width:24px;height:24px;border-radius:50%;background:#1e7d46;color:#fff;display:grid;place-items:center;font:900 13px system-ui;flex:none}
+.ck-passos{list-style:none;padding:0;margin:0;border:1px solid #ebe6dc;border-radius:16px;padding:6px 14px}
+.ck-passos li{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f3eee6}.ck-passos li:last-child{border:0}
+.ck-passos li>span{flex:none;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;border:1.5px solid #d9d2c4;font:800 12.5px system-ui;color:#4b463d}
+.ck-passos b{display:block;font-size:14.5px}.ck-passos p{margin:2px 0 0;color:#6b665c;font-size:13px;line-height:1.35}
+.ck .resumo{border:0;padding:0;margin:0}
+.ck-selos{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 16px;color:#4b463d;font:700 13px system-ui;margin:16px 0 4px}
+.ck-selos span{display:inline-flex;align-items:center;gap:6px}.ck-selos svg{color:#1e7d46}
+.ck-mp{text-align:center;color:#8a8478;font-size:12.5px;margin:4px 0 0}
+.btn.fim{text-transform:uppercase;letter-spacing:.03em;font-size:17px;background:linear-gradient(180deg,#24a35a,#1a8a49);box-shadow:0 5px 0 #11632f,0 14px 28px rgba(30,125,70,.3)}
+.btn.fim:active{box-shadow:0 1px 0 #11632f}
+.pix{text-align:center}
+.pix .qr{width:230px;height:230px;margin:6px auto 10px;padding:10px;background:#fff;border-radius:18px;box-shadow:0 10px 28px rgba(30,20,10,.12)}
+.pix .qr img{width:100%;height:100%;image-rendering:pixelated}
+.pix .cod{display:flex;gap:8px;background:#fff;border:2px dashed #d9d2c4;border-radius:14px;padding:10px 12px;margin:8px 0 6px;align-items:center}
+.pix .cod span{flex:1;font:600 12.5px ui-monospace,monospace;color:#4b463d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+.pix .espera-pg{display:inline-flex;white-space:nowrap;align-items:center;gap:8px;background:#fff6e6;color:#8a5a00;font:800 13.5px system-ui;padding:8px 14px;border-radius:999px;margin:6px 0 10px}
+.pix .espera-pg i{width:8px;height:8px;border-radius:50%;background:#e0a100;animation:pisca 1s ease-in-out infinite}
+@keyframes pisca{50%{opacity:.25}}
+.pix ol{text-align:left;max-width:340px;margin:12px auto 0;padding-left:20px;color:#4b463d;font-size:14.5px}.pix ol li{margin:4px 0}
+.pago{text-align:center}.pago .grande{font-size:64px;line-height:1;display:block;animation:pop .6s both}
+@media (prefers-reduced-motion:reduce){.tela .op,.tela .chip,.tela .pr,.tela .plano,.tela .extra,.tela .qtd,.noel,.btn.pula{animation:none!important}}
+</style>
+
+<!-- TW tracking (injetado pelo router) -->
+<link rel="preconnect" href="https://connect.facebook.net" crossorigin>
+<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({"mp_pixel":"2942519286106610","mp_pixels":"2942519286106610","mp_oferta":"recado-papai-noel","mp_funil":22,"mp_variante":"quiz"});</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src="https://track.mundocentral.online/9195bfmerjkns.js?"+i;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','2aj=GgpWLSYoQFM7PyEsNDVYQAVTWURDQwkITgMeBBYKDgMdGhkLHksCCB8HBQ8%3D');</script>
+<!-- End Google Tag Manager -->
+<script>
+(function(){var P=new URLSearchParams(location.search);function sid(){try{var k='tw_sid',v=localStorage.getItem(k);if(!v){v=Date.now().toString(36)+Math.random().toString(36).slice(2,10);localStorage.setItem(k,v);}return v;}catch(e){return 'nojs';}}var TW=window.TW={funnel:22,variant:"quiz",url:"/api/track.php",cta:"",sent:{},utms:{utm_source:P.get('utm_source'),utm_medium:P.get('utm_medium'),utm_campaign:P.get('utm_campaign'),utm_content:P.get('utm_content'),utm_term:P.get('utm_term'),fbclid:P.get('fbclid'),xcod:P.get('xcod')}};window.VARIANTE=TW.variant;try{TW.dev={screen:(screen.width+'x'+screen.height),viewport:(window.innerWidth+'x'+window.innerHeight),platform:(navigator.platform||''),language:(navigator.language||''),ua:navigator.userAgent,ref:document.referrer};}catch(e){TW.dev={};}function ix(){var v='';try{v=(document.cookie.match(/(?:^|;\s*)index=([^;]+)/)||[])[1]||localStorage.getItem('index')||'';}catch(e){}return /^[A-Za-z0-9._-]{1,64}$/.test(v)?v:'';}TW.ix=ix;function send(e){if(TW.sent[e])return;TW.sent[e]=1;var b=Object.assign({funnel:TW.funnel,variant:TW.variant,etapa:e,sid:sid(),ix:ix()},TW.utms);try{fetch(TW.url,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}}var hasUTM=P.has('utm_source')||P.has('fbclid')||P.has('xcod')||P.has('utm_campaign');window.track=function(e){if(e===1){if(location.search.indexOf('preview=1')>-1)return;setTimeout(function(){send(1);},3000);return;}send(e);};window.trackResultado=function(){send(9998);};TW._mix=function(d){if(!d||d==='#')return d||'#';var _twv=TW.funnel+'.'+TW.variant;try{var u=new URL(d,location.href),p=u.searchParams;new URLSearchParams(location.search).forEach(function(v,k){if(!p.has(k))p.set(k,v);});var _ix=ix();var _hk=/(^|\.)(hotmart|kiwify)\./i.test(u.hostname);p.set('tw_v',_twv);if(_ix){p.set('src',_ix);if(_hk)p.set('sck',_ix);}else if(!/^\d{10,16}$/.test(p.get('src')||''))p.delete('src');var q=new URLSearchParams(),vis={};p.forEach(function(v,k){if(!vis[k]){vis[k]=1;q.append(k,v);}});u.search=q.toString();return u.toString();}catch(x){return d;}};window.trackCTA=function(btn,url){if(btn)btn.disabled=true;var _h=btn&&btn.getAttribute?btn.getAttribute('href'):'';if(_h==='#'||_h==='')_h='';var d=TW._mix(url||_h||TW.cta||'#');send(9999);setTimeout(function(){location.href=d;},120);};TW.link=function(url){return TW._mix(url||TW.cta||'#');};TW.answer=function(step,perg,resp){var b={funnel:TW.funnel,variant:TW.variant,sid:sid(),step:step,pergunta:perg,resposta:resp,utms:TW.utms,dev:TW.dev};try{fetch('/api/answer.php',{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});}catch(x){}};TW.checkoutClick=function(href){send(9999);};var CK=/(hotmart|payt|kiwify|cakto|greenn|wiapy|hubla|eduzz|monetizze|ticto|pepper|kirvano|perfectpay)\./i;function ehCheckout(a){if(!a||!a.getAttribute)return false;var h=a.getAttribute('href')||'';if(!h||h.charAt(0)==='#'||a.hasAttribute('payt_action'))return false;return a.hasAttribute('data-tw-cta')||a.hasAttribute('data-tw-plan')||CK.test(h);}function tagLink(a){if(ehCheckout(a)){var n=TW._mix(a.getAttribute('href'));if(n&&n!==a.getAttribute('href'))a.setAttribute('href',n);}}function tagLinks(){try{document.querySelectorAll('a[href]').forEach(tagLink);}catch(e){}}function noGesto(ev){try{var a=ev.target&&ev.target.closest&&ev.target.closest('a[href]');tagLink(a);}catch(e){}}['click','pointerdown','touchstart','auxclick','contextmenu'].forEach(function(t){document.addEventListener(t,noGesto,{capture:true,passive:true});});document.addEventListener('click',function(e){try{if(e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;var a=e.target&&e.target.closest&&e.target.closest('a[href]');if(!a||ehCheckout(a)||a.hasAttribute('payt_action'))return;var h=a.getAttribute('href')||'',i=h.indexOf('#');if(i<0)return;var id=h.slice(i+1);if(!id)return;var u=new URL(a.href,location.href);if(u.host!==location.host)return;var b=document.querySelector('base'),bp=b?new URL(b.href,location.href).pathname:'';if(u.pathname!==location.pathname&&u.pathname!==bp)return;var alvo=document.getElementById(id);if(!alvo)return;e.preventDefault();alvo.scrollIntoView({behavior:'smooth',block:'start'});try{history.replaceState(null,'',location.pathname+location.search+'#'+id);}catch(x){}}catch(x){}});if(window.addEventListener)window.addEventListener('load',function(){tagLinks();setTimeout(tagLinks,1500);});if(document.readyState!=='loading'){tagLinks();track(1);}else{document.addEventListener('DOMContentLoaded',function(){tagLinks();track(1);});}})();
+</script>
+<!-- /TW tracking -->
+</head>
+<body>
+<div class="topo">
+  <div class="urg" id="urg" hidden>🎄 Oferta de Natal com <b>desconto</b> só hoje, <span id="urg-dia"></span> · termina em <span class="rel" id="urg-rel">14:00</span></div>
+  <div class="cab"><button class="voltar" id="voltar" aria-label="Voltar" disabled>‹</button><div class="barra"><i id="prog"></i></div><span class="cont" id="cont"></span></div>
+</div>
+<main id="main"></main>
+<div class="rodape" id="rodape"><button class="btn" id="seguir" disabled>Continuar</button><p class="dica" id="dica" hidden></p><div id="selos" hidden></div></div>
+<input class="hp" id="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+<!-- Plano B: se o Pix dentro do quiz falhar, a tela de dados oferece o checkout normal do MuskPay (com o rc). -->
+<a class="btn tw-cta" id="cta-video" data-tw-cta="checkout" data-tw-plan="video" hidden onclick="if(window.TW &amp;&amp; TW.checkoutClick) TW.checkoutClick(this.href)" href="https://pay.mundocentral.online/c/GYMAKT">🔓 Desbloquear o vídeo · R$ 9,90</a>
+
+<script src="https://recado.mundocentral.online/carregando.js?v=1"></script>
+<script src="https://recado.mundocentral.online/player2.js?v=10"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.getElementById(s); };
+  var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+  var V = 'https://recado.mundocentral.online/media/recado/v2/';
+  var NOMES = []; fetch('https://recado.mundocentral.online/nomes-lista.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (l) { NOMES = l || []; }).catch(function () {});
+  function sl(n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+  function noBanco(n) { var x = sl(n); return NOMES.filter(function (z) { return sl(z) === x; })[0] || null; }
+  /** "Davi Migue" (sobrenome ou composto que não temos) vira "Davi" quando o 1º nome tem voz. */
+  function nomeFinal(n) {
+    n = String(n || '').trim().replace(/\s+/g, ' ');
+    var b = noBanco(n); if (b) return b;
+    var pw = n.split(' ');
+    if (pw.length > 1) { var dois = noBanco(pw.slice(0, 2).join(' ')); if (dois) return dois; var um = noBanco(pw[0]); if (um) return um; }
+    return n;
+  }
+  function sugestoes() {
+    var box = $('sugs'), av = $('aviso-nome'); if (!box) return;
+    var t = R.nome.trim(), x = sl(t), pw = x.split('-');
+    if (x.length < 2) { box.innerHTML = ''; av.textContent = ''; return; }
+    var l = NOMES.filter(function (z) { return sl(z).indexOf(x) === 0; });
+    if (l.length < 5) NOMES.forEach(function (z) { if (l.length < 5 && l.indexOf(z) < 0 && sl(z).indexOf(pw[0]) === 0) l.push(z); });
+    box.innerHTML = l.slice(0, 5).map(function (z) { return '<button class="chip' + (sl(z) === x ? ' on' : '') + '" data-nm="' + esc(z) + '">' + esc(z) + '</button>'; }).join('');
+    box.querySelectorAll('[data-nm]').forEach(function (b) { b.onclick = function () { R.nome = b.dataset.nm; $('f-nome').value = R.nome; sugestoes(); atualizar(); }; });
+    var fim = nomeFinal(t);
+    av.classList.remove('fora');
+    if (pw.length > 1 && !noBanco(t) && !l.some(function (z) { return sl(z).indexOf(x) === 0; })) {
+      if (noBanco(fim)) av.textContent = 'O Papai Noel chama só pelo nome, sem sobrenome: vamos usar “' + fim + '”.';
+      else { av.textContent = 'Nome novo para o Papai Noel! Na prévia ele diz “meu querido(a)”, mas a voz dele com esse nome fica pronta em alguns minutos e entra no vídeo final.'; av.classList.add('fora'); }
+    } else if (pw.length === 1 && NOMES.length && !l.length) { av.textContent = 'Nome novo para o Papai Noel! Na prévia ele diz “meu querido(a)”, mas a voz dele com esse nome fica pronta em alguns minutos e entra no vídeo final.'; av.classList.add('fora'); }
+    else av.textContent = '';
+  }
+  function novaCrianca() { return { nome: '', genero: '', idade: null, conquistas: [], presente: '', foto: null, brinquedo: null, cor: null, presenteLivre: false, pmodo: '', remetente: null, combinado: null, combinados: [] }; }
+  var R = novaCrianca(), RS = [R], EX = 0;   // EX > 0: respondendo as perguntas da 2ª/3ª criança (27/11/2026)
+  var FILHO = ['nome', 'remetente', 'idade', 'conq', 'pmodo', 'presente', 'combinado', 'foto'];   // perguntas que cada criança a mais responde
+  function crianca(i) { if (!RS[i]) RS[i] = novaCrianca(); return RS[i]; }
+  function primeiroNome(c) { return (c.nome || '').trim().split(/\s+/)[0]; }
+  function nomesDaCompra() {   // "do Davi e da Ana", "do Davi, da Ana e do Leo"
+    var l = RS.slice(0, C.qtd).map(function (c) { return (c.genero === 'f' ? 'da ' : 'do ') + esc(primeiroNome(c) || 'criança'); });
+    return l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0];
+  }
+  function rotuloDe(lista, id) { var q = ((dados || {})[lista] || []).filter(function (z) { return z.id === id; })[0]; return q ? q.rotulo : ''; }
+  function resumoQ(cena) {
+    var l = [];
+    if (R.nome.trim()) l.push('Para ' + esc(R.nome.trim()));
+    if (R.remetente) l.push('Carta: ' + esc(rotuloDe('remetentes', R.remetente)));
+    if (R.idade) l.push(R.idade > 12 ? 'Mais de 12 anos' : R.idade + (R.idade === 1 ? ' aninho' : ' anos'));
+    if (R.conquistas.length) l.push(esc(rotuloDe('conquistas', R.conquistas[0])));
+    if (R.pmodo === 'surpresa') l.push('Presente surpresa 🤫'); else if (R.presente.trim()) l.push('Pediu: ' + esc(R.presente.trim()));
+    if (R.combinados.length) l.push('Combinado: ' + esc(rotuloDe('combinados', R.combinados[0])) + (R.combinados.length > 1 ? ' +' + (R.combinados.length - 1) : ''));
+    return '<div class="res"><video src="' + QV + cena + '.mp4" muted autoplay loop playsinline preload="auto"></video><div><b>O vídeo do Papai Noel' + (EX ? ' · ' + (EX + 1) + 'ª criança' : '') + '</b><ul>' +
+      (l.length ? l.slice(-5).map(function (x) { return '<li>' + x + '</li>'; }).join('') : '<li>Começando a montar…</li>') + '</ul></div></div>';
+  }
+  var VER_TODOS = {};
+  function opcoes(lista, campo, primeiros, rotuloMais, emoji) {
+    var todas = (dados && dados[lista]) || [], ver = VER_TODOS[lista] || todas.slice(primeiros).some(function (q) { return q.id === R[campo]; });
+    var vis = ver ? todas : todas.slice(0, primeiros);
+    return vis.map(function (q) { return '<button class="op' + (emoji ? ' grande' : '') + (R[campo] === q.id ? ' on' : '') + '" data-' + campo + '="' + q.id + '">' + esc(q.rotulo) + '</button>'; }).join('') +
+      '</div>' + (!ver && todas.length > primeiros ? '<button class="mais" data-mais="' + lista + '">' + rotuloMais + ' (' + (todas.length - primeiros) + ')</button>' : '');
+  }
+  function ligarOpcoes(campo, lista) {
+    document.querySelectorAll('[data-' + campo + ']').forEach(function (b) { b.onclick = function () { R[campo] = b.getAttribute('data-' + campo); document.querySelectorAll('[data-' + campo + ']').forEach(function (x) { x.classList.toggle('on', x === b); }); atualizar(); avancar(300); }; });
+    var m = document.querySelector('[data-mais]'); if (m) m.onclick = function () { VER_TODOS[lista] = true; render(); };
+  }
+  /* conquistas: 12 primeiras (6 linhas) e "ver mais"; se já marcou uma lá de baixo, mostra todas */
+  function conqVis() { var t = (dados && dados.conquistas) || []; return VER_TODOS.conquistas || t.slice(12).some(function (q) { return R.conquistas.indexOf(q.id) >= 0; }) ? t : t.slice(0, 12); }
+  function dadosCrianca(c) { return { nome: c.nome.trim(), genero: c.genero, idade: c.idade && c.idade <= 12 ? c.idade : null, conquistas: c.conquistas.slice(), presente: c.presente.trim(), brinquedo: c.brinquedo, cor: c.cor, foto: c.foto || '', presente_modo: c.pmodo === 'surpresa' ? 'surpresa' : null, remetente: c.remetente, combinado: c.combinados[0] || null, combinados: c.combinados.slice() }; }
+  var dados = null, token = '', passo = 0, player = null, vozAudio = null, vozTimer = null;
+  try { token = localStorage.getItem('recado_r') || ''; } catch (e) {}
+  fetch('https://recado.mundocentral.online/dados.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (d) { dados = d; });
+  // pré-carrega a 1ª cena da prévia enquanto a pessoa responde
+  [V + 's1-ola.mp4', V + 's2-cartinha.mp4', V + 's3-duendes.mp4'].forEach(function (u) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = u; document.head.appendChild(l); });
+
+  // id, rótulo, gênero (para a cor: "bicicleta azul", "carrinho vermelho"), como aparece escrito no vídeo
+  var P_URL = 'https://recado.mundocentral.online/media/recado/presentes/';
+  var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
+  /* ── checkout dentro do quiz (MuskPay, 27/11/2026): o preço que vale é sempre o do servidor ── */
+  var PAY = 'https://pay.mundocentral.online';
+  var OF = { curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
+  var KIDS = { SKCUZ9: 2, S9FA32: 3 };
+  var ICONE = { NSGA3B: '🖍️', WAJJ76: '🎁', UV89JA: '💬', R6N4WD: '🎬' };   // adicionais sem foto própria   // produtos "2ª/3ª criança" (adicionais de quantidade)
+  var OFD = {};   // dados públicos das 3 ofertas (preço, adicionais, token do formulário)
+  var C = { plano: 'completo', upgrade: false, qtd: 1, extras: [], nome: '', email: '', tel: '', cpf: '', pedido: null, pix: null, polling: null };
+  /* MOCK de preços para teste local (file://, localhost ou ?mock=1): a API de pagamento só libera CORS para *.mundocentral.online.
+     Em produção nada disto roda. Valores em centavos, no mesmo formato de /api/oferta/:codigo. */
+  var MOCK = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /[?&]mock=1\b/.test(location.search);
+  function mockOferta(k) {
+    var extras = [
+      { id: 9001, codigo: 'SKCUZ9', titulo: 'Vídeo da 2ª criança', preco: 1490, preco_original: 2990 },
+      { id: 9002, codigo: 'S9FA32', titulo: 'Vídeo da 3ª criança', preco: 1290, preco_original: 2990 },
+      { id: 9003, codigo: 'NSGA3B', titulo: 'Desenhos para colorir', descricao: 'Páginas do Papai Noel para imprimir e colorir.', preco: 790, preco_original: 1490 },
+      { id: 9004, codigo: 'WAJJ76', titulo: 'Embrulho mágico do presente', descricao: 'Etiqueta e cartão do Polo Norte para o presente.', preco: 590, preco_original: 990 },
+      { id: 9005, codigo: 'UV89JA', titulo: 'Mensagem no WhatsApp', descricao: 'Áudio do Papai Noel para mandar no WhatsApp.', preco: 990, preco_original: 1990 },
+      { id: 9006, codigo: 'R6N4WD', titulo: 'Vídeo extra de Ano Novo', descricao: 'O Papai Noel deseja Feliz Ano Novo.', preco: 1490, preco_original: 2490 }
+    ];
+    var base = { curto: { preco: 1490, preco_original: 0 }, completo: { preco: 2990, preco_original: 6790 }, upgrade: { preco: 1990, preco_original: 2990 } }[k];
+    return { ok: true, codigo: OF[k], ft: 'mock-' + k, preco: base.preco, preco_original: base.preco_original, bumps: extras };
+  }
+  /* MOCK do resto do checkout (mesmas condições): as APIs de recado e pagamento também não liberam CORS fora do domínio.
+     Gravar recado e dados das outras crianças sempre dá certo; o Pix é falso e vira "pago" sozinho 20 s depois de gerado
+     (o horário vai no token do pedido, então continua valendo se a página recarregar). Nada é enviado aos servidores. */
+  if (MOCK) (function () {
+    var real = window.fetch.bind(window), PAGA_EM = 20000;
+    function hex(n) { var s = ''; while (s.length < n) s += Math.floor(Math.random() * 16).toString(16); return s; }
+    function resp(o) { return new Promise(function (ok) { setTimeout(function () { ok(new Response(JSON.stringify(o), { status: 200, headers: { 'Content-Type': 'application/json' } })); }, 400); }); }
+    var QR = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="10" y="10" width="180" height="180" fill="none" stroke="#16202e" stroke-width="6" stroke-dasharray="14 8"/><text x="100" y="95" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="800" fill="#d62839">PIX</text><text x="100" y="128" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="700" fill="#16202e">TESTE</text></svg>');
+    window.fetch = function (url, op) {
+      var u = String(url && url.url || url), m = (op && op.method || 'GET').toUpperCase();
+      if (/recado\.mundocentral\.online\/api\/criar/.test(u)) return resp({ ok: true, r: hex(24) });
+      if (/recado\.mundocentral\.online\/api\/espera/.test(u)) return resp({ ok: true });
+      if (u.indexOf(PAY + '/api/pedido') === 0 && m === 'POST') {
+        var b = {}; try { b = JSON.parse(op.body); } catch (e) {}
+        console.info('[MOCK] pedido de teste', b);
+        return resp({ ok: true, token: 'mock' + Date.now(), pix: { qr_code: '00020126MOCK-PIX-DE-TESTE-NAO-PAGAR' + hex(20), qr_imagem: QR, expira: Math.floor(Date.now() / 1000) + 1800 } });
+      }
+      var st = u.match(/\/api\/status\/mock(\d+)/);
+      if (st && u.indexOf(PAY) === 0) return resp({ ok: true, status: Date.now() - Number(st[1]) > PAGA_EM ? 'pago' : 'pendente' });
+      return real(url, op);
+    };
+    console.info('[MOCK] modo de teste ligado: preços, recado e Pix são simulados.');
+  })();
+  function carregarOfertas(manual) {
+    if (carregarOfertas.p) return carregarOfertas.p;
+    if (MOCK) { Object.keys(OF).forEach(function (k) { OFD[k] = mockOferta(k); }); return (carregarOfertas.p = Promise.resolve()); }
+    // Cada oferta falha sozinha, e o que faltou é tentado de novo (antes uma falha de rede travava os preços até recarregar).
+    // Sem loop: render() da tela "plano" chama carregarOfertas() de novo; por isso só redesenha quando chegou oferta nova,
+    // e depois de 6 tentativas só volta a tentar por toque (manual). Antes, com a API bloqueada (CORS), virava fetch→render→fetch sem fim.
+    if (manual) carregarOfertas.n = 0;
+    else if ((carregarOfertas.n || 0) >= 6) return Promise.resolve();
+    var antes = JSON.stringify(Object.keys(OFD).map(function (k) { return k + (OFD[k].ft || ''); }));
+    carregarOfertas.p = Promise.all(Object.keys(OF).map(function (k) {
+      return fetch(PAY + '/api/oferta/' + OF[k], { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) { if (j.ok) { OFD[k] = j; return true; } }).catch(function () {});
+    })).then(function (l) {
+      var falhou = l.indexOf(undefined) >= 0, naTela = TELAS[passo] && TELAS[passo].id === 'plano';
+      if (falhou) { carregarOfertas.p = null; if ((carregarOfertas.n = (carregarOfertas.n || 0) + 1) < 6) setTimeout(carregarOfertas, 1500); }
+      var depois = JSON.stringify(Object.keys(OFD).map(function (k) { return k + (OFD[k].ft || ''); }));
+      if (naTela && depois !== antes) render();
+      else if (naTela && falhou && carregarOfertas.n >= 6) { var d = $('dica'); d.textContent = 'Não conseguimos carregar os preços. Verifique sua internet e toque no botão para tentar de novo.'; d.hidden = false; }
+    });
+    return carregarOfertas.p;
+  }
+  if (MOCK) carregarOfertas();   // preenche os preços de teste já no início, antes de chegar na tela do plano
+  var SVGA = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var ICO = { cadeado: SVGA + '<rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+    seta: SVGA + '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+    escudo: SVGA + '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>' };
+  var PIX_SVG = '<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.4 6.3c.7 0 1.4.3 1.9.8l2.3 2.3c.2.2.5.2.7 0l2.3-2.3c.5-.5 1.2-.8 1.9-.8h.3l-3-3a2.6 2.6 0 0 0-3.6 0l-3 3h.2Zm9.4 11.4c-.7 0-1.4-.3-1.9-.8l-2.3-2.3a.5.5 0 0 0-.7 0l-2.3 2.3c-.5.5-1.2.8-1.9.8h-.3l3 3a2.6 2.6 0 0 0 3.6 0l3-3h-.2Zm3.9-7.5-1.8-1.8h-1.1c-.5 0-1 .2-1.3.5l-2.3 2.3a1.4 1.4 0 0 1-2 0L9.9 8.9c-.3-.3-.8-.5-1.3-.5H7.3l-2 2a2.6 2.6 0 0 0 0 3.6l2 2h1.3c.5 0 1-.2 1.3-.5l2.3-2.3c.6-.5 1.5-.5 2 0l2.3 2.3c.3.3.8.5 1.3.5h1.1l1.8-1.8a2.6 2.6 0 0 0 0-3.9Z"/></svg>';
+  function brl(c) { return 'R$ ' + (c / 100).toFixed(2).replace('.', ','); }
+  function ofAtual() { return OFD[C.plano === 'curto' ? (C.upgrade ? 'upgrade' : 'curto') : 'completo'] || {}; }
+  function bumpsDe(of) { return (of.bumps || []).filter(function (b) { return !KIDS[b.codigo]; }); }
+  function kidBump(of, n) { return (of.bumps || []).filter(function (b) { return KIDS[b.codigo] === n; })[0]; }
+  function itensDoPedido() {
+    var of = ofAtual(), it = [], ids = [];
+    if (!of.preco) return { of: of, it: it, ids: ids, total: 0 };
+    var quem = (RS[0].genero === 'f' ? 'da ' : 'do ') + (primeiroNome(RS[0]) || 'criança');
+    it.push([C.plano === 'curto' && !C.upgrade ? 'Recadinho ' + quem : 'Vídeo completo ' + quem, of.preco, of.preco_original || 0]);
+    for (var n = 2; n <= C.qtd; n++) { var kb = kidBump(of, n); if (kb) { it.push(['Vídeo ' + ((crianca(n - 1).genero === 'f' ? 'da ' : 'do ') + (primeiroNome(crianca(n - 1)) || n + 'ª criança')), kb.preco, kb.preco_original || 0]); ids.push(kb.id); } }
+    bumpsDe(of).forEach(function (b) { if (C.extras.indexOf(b.codigo) >= 0) { it.push([b.titulo, b.preco, b.preco_original || 0]); ids.push(b.id); } });
+    var total = it.reduce(function (a, x) { return a + x[1]; }, 0), cheio = it.reduce(function (a, x) { return a + Math.max(x[1], x[2] || 0); }, 0);
+    return { of: of, it: it, ids: ids, total: total, cheio: cheio, desconto: cheio - total };
+  }
+  /* sons de brinquedo (Web Audio, sem arquivo): toque, avançar e festa */
+  var AC = null;
+  function som(tipo) {
+    try {
+      AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+      var notas = tipo === 'festa' ? [[784, 0], [988, .09], [1175, .18], [1568, .3]] : tipo === 'seguir' ? [[880, 0], [1320, .07]] : [[1046, 0]];
+      notas.forEach(function (n) {
+        var os = AC.createOscillator(), g = AC.createGain(), t = AC.currentTime + n[1];
+        os.type = 'sine'; os.frequency.value = n[0]; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(tipo === 'toque' ? .07 : .09, t + .01);
+        g.gain.exponentialRampToValueAtTime(.0008, t + (tipo === 'festa' ? .5 : .22)); os.connect(g); g.connect(AC.destination); os.start(t); os.stop(t + .6);
+      });
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.op,.chip,.pr,.cor,.plano,.qtd,.extra')) som('toque'); }, true);
+  // Papai Noel animado em cada etapa (27/11/2026): cenas do Flow recortadas em 4:5 (chapéu até as mãos), sem som,
+  // as curtas em vai-e-volta. Feitas por ffmpeg a partir de media/recado/v2 (ver memória recado-papai-noel).
+  var QV = 'https://recado.mundocentral.online/media/recado/quiz/';
+  function noelVid(cena, grande) { return '<video class="noel' + (grande ? ' grande' : '') + '" src="' + QV + cena + '.mp4" muted autoplay loop playsinline preload="auto" disablepictureinpicture></video>'; }
+  ['s1-ola', 's2-cartinha', 's3-duendes'].forEach(function (k) { var l = document.createElement('link'); l.rel = 'prefetch'; l.href = QV + k + '.mp4'; document.head.appendChild(l); });
+  ['azevinho', 'papai-noel', 'presentes', 'rena'].forEach(function (k) { var i = new Image(); i.src = DECO + k + '.png'; });   // certificado sem esperar
+  var PRESENTES = [['bicicleta', 'Bicicleta', 'f', 'Uma bicicleta'], ['boneca', 'Boneca', 'f', 'Uma boneca'], ['carrinho', 'Carrinho', 'm', 'Um carrinho'], ['carro-eletrico', 'Carro elétrico', 'm', 'Um carro elétrico'], ['triciclo-drift', 'Carrinho de drift', 'm', 'Um carrinho elétrico de drift'], ['bola', 'Bola', 'f', 'Uma bola'],
+    ['ursinho', 'Ursinho', 'm', 'Um ursinho de pelúcia'], ['videogame', 'Videogame', 'm', 'Um videogame'], ['tablet', 'Tablet', 'm', 'Um tablet'], ['patinete', 'Patinete', 'm', 'Um patinete'],
+    ['blocos', 'Blocos de montar', 'm', 'Blocos de montar'], ['dinossauro', 'Dinossauro', 'm', 'Um dinossauro'], ['unicornio', 'Unicórnio', 'm', 'Um unicórnio'], ['maquiagem', 'Maquiagem', 'f', 'Um kit de maquiagem'],
+    ['casinha', 'Casinha', 'f', 'Uma casinha de bonecas'], ['skate', 'Skate', 'm', 'Um skate'], ['patins', 'Patins', 'm', 'Patins'], ['vestido', 'Fantasia', 'f', 'Uma fantasia de princesa'],
+    ['livro', 'Livro', 'm', 'Um livro'], ['violao', 'Violão', 'm', 'Um violão'], ['foguete', 'Foguete', 'm', 'Um foguete'], ['cozinha', 'Cozinha', 'f', 'Uma cozinha de brinquedo'], ['surpresa', 'Outro', 'f', 'Uma surpresa']];
+  var COR_LISTA = [['azul', '#2f6fe0'], ['rosa', '#ef5da8'], ['roxo', '#8a4fd6'], ['vermelho', '#e53935'], ['verde', '#2fa84f'], ['amarelo', '#f4c430'], ['laranja', '#f58a1f'], ['preto', '#2b2b2b'], ['branco', '#f4f4f4']];
+  function corDe(c, gen) { var fem = { vermelho: 'vermelha', roxo: 'roxa', amarelo: 'amarela', preto: 'preta', branco: 'branca' }; return gen === 'f' && fem[c] ? fem[c] : c; }
+  var nomeTxt = function () { return esc(R.nome.trim().split(/\s+/)[0] || 'sua criança'); };
+  var o = function () { return R.genero === 'f' ? 'a' : 'o'; };   // "do/da", "o/a"
+
+  /* ── o link do checkout leva o recado (rc): o MuskPay libera este recado quando o Pix cai ── */
+  function ligarRc() {
+    if (!/^[a-f0-9]{24}$/.test(token)) return;
+    document.querySelectorAll('a[data-tw-plan]').forEach(function (a) { try { var u = new URL(a.href, location.href); u.searchParams.set('rc', token); a.href = u.toString(); } catch (e) {} });
+  }
+  document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a[data-tw-plan]'); if (a) ligarRc(); }, true);
+
+  /* ── telas ── */
+  var TELAS = [
+    { id: 'nome', n: 1, ok: function () { return /^[\p{L}][\p{L}' -]{1,29}$/u.test(R.nome.trim()) && !!R.genero; }, html: function () {
+      return noelVid('s1-ola') + (EX ? '<h1>Agora a ' + (EX + 1) + 'ª criança: como ela se chama?</h1><p class="sub">Ela ganha o próprio vídeo, com o nome dela.</p>'
+        : '<h1>Como a criança se chama?</h1><p class="sub">O Papai Noel vai chamar pelo nome no vídeo. Leva menos de 1 minuto.</p>') +
+        '<input class="campo" id="f-nome" maxlength="30" autocomplete="off" autocapitalize="words" placeholder="Nome da criança (não o seu 😉)" value="' + esc(R.nome) + '">' +
+        '<div class="aviso-nome" id="aviso-nome"></div><div class="sugs" id="sugs"></div>' +
+        '<span class="rot">É menino ou menina?</span><div class="gen"><button class="op' + (R.genero === 'm' ? ' on' : '') + '" data-g="m">👦 Menino</button><button class="op' + (R.genero === 'f' ? ' on' : '') + '" data-g="f">👧 Menina</button></div>';
+    }, ligar: function () {
+      var f = $('f-nome'); f.oninput = function () { R.nome = f.value; sugestoes(); atualizar(); }; sugestoes();
+      document.querySelectorAll('[data-g]').forEach(function (b) { b.onclick = function () { R.genero = b.dataset.g; document.querySelectorAll('[data-g]').forEach(function (x) { x.classList.toggle('on', x === b); }); atualizar(); }; });
+      if (!R.nome) setTimeout(function () { f.focus(); }, 350);
+    } },
+    { id: 'carta', resp: true, html: function () {
+      return '<h1>O Papai Noel já está com a cartinha d' + o() + ' ' + nomeTxt() + '! 💌</h1><p class="sub">Imagine a carinha del' + (R.genero === 'f' ? 'a' : 'e') + ' quando ouvir o Papai Noel dizer o próprio nome.</p>' +
+        noelVid('s2-cartinha', true);
+    } },
+    { id: 'remetente', n: 2, ok: function () { return !!R.remetente; }, html: function () {
+      return resumoQ('s0-cartinha') + '<h1>Em nome de quem o vídeo vai ser enviado?</h1><p class="sub">O Papai Noel conta quem escreveu para ele e manda um abraço.</p><div class="ops2">' +
+        opcoes('remetentes', 'remetente', 6, 'Outro parentesco');
+    }, ligar: function () { ligarOpcoes('remetente', 'remetentes'); } },
+    { id: 'idade', n: 3, ok: function () { return !!R.idade; }, html: function () {
+      var h = resumoQ('s3-duendes') + '<h1>Quantos anos ' + o() + ' ' + nomeTxt() + ' tem?</h1><p class="sub">Aparece no Livro Mágico do Papai Noel.</p><div class="idades">';
+      for (var i = 1; i <= 12; i++) h += '<button class="chip' + (R.idade === i ? ' on' : '') + '" data-i="' + i + '">' + i + (i === 1 ? ' ano' : ' anos') + '</button>';
+      return h + '<button class="chip' + (R.idade === 13 ? ' on' : '') + '" data-i="13" style="grid-column:span 4">Mais de 12</button></div>';
+    }, ligar: function () {
+      document.querySelectorAll('[data-i]').forEach(function (b) { b.onclick = function () { R.idade = +b.dataset.i; document.querySelectorAll('[data-i]').forEach(function (x) { x.classList.toggle('on', x === b); }); atualizar(); avancar(260); }; });
+    } },
+    { id: 'conq', n: 4, ok: function () { return R.conquistas.length > 0; }, pular: true, html: function () {
+      return resumoQ('s5-lista') + '<h1>O que ' + o() + ' ' + nomeTxt() + ' fez de especial este ano?</h1><p class="sub">O Papai Noel vai falar com orgulho no vídeo. Escolha até 2.</p><div class="chips grade">' +
+        conqVis().map(function (q) { return '<button class="chip' + (R.conquistas.indexOf(q.id) >= 0 ? ' on' : '') + '" data-c="' + q.id + '">' + esc(q.rotulo) + '</button>'; }).join('') + '</div>' +
+        (conqVis().length < (dados ? dados.conquistas.length : 0) ? '<button class="mais" data-mais="conquistas">Ver mais conquistas (' + (dados.conquistas.length - conqVis().length) + ')</button>' : '');
+    }, ligar: function () {
+      var m = document.querySelector('[data-mais]'); if (m) m.onclick = function () { VER_TODOS.conquistas = true; render(); };
+      document.querySelectorAll('[data-c]').forEach(function (b) { b.onclick = function () {
+        var id = b.dataset.c, i = R.conquistas.indexOf(id);
+        if (i >= 0) R.conquistas.splice(i, 1); else { if (R.conquistas.length >= 2) R.conquistas.shift(); R.conquistas.push(id); }
+        document.querySelectorAll('[data-c]').forEach(function (x) { x.classList.toggle('on', R.conquistas.indexOf(x.dataset.c) >= 0); }); atualizar();
+      }; });
+    } },
+    { id: 'orgulho', resp: true, html: function () {
+      return '<div class="centro">' + noelVid('s6-orgulho', true) + '<span class="selo">✓ Anotado no Livro Mágico</span></div>' +
+        '<h1>O Papai Noel está orgulhoso d' + o() + ' ' + nomeTxt() + '!</h1><p class="sub">Ele vai falar disso no vídeo. Só mais duas perguntas rapidinhas 🎁</p>';
+    } },
+    { id: 'pmodo', n: 5, ok: function () { return !!R.pmodo; }, html: function () {
+      return resumoQ('s8-oficina') + '<h1>O Papai Noel pode contar qual é o presente?</h1><p class="sub">Ele pode mostrar o que ' + o() + ' ' + nomeTxt() + ' pediu, ou guardar segredo até o Natal.</p>' +
+        '<button class="op grande' + (R.pmodo === 'revelar' ? ' on' : '') + '" data-pm="revelar"><span class="em">🎁</span><span>Sim, ele mostra o presente que ' + o() + ' ' + nomeTxt() + ' pediu</span></button>' +
+        '<button class="op grande' + (R.pmodo === 'surpresa' ? ' on' : '') + '" data-pm="surpresa"><span class="em">🤫</span><span>É surpresa! Ele diz que já separou, sem contar qual</span></button>';
+    }, ligar: function () {
+      document.querySelectorAll('[data-pm]').forEach(function (b) { b.onclick = function () { R.pmodo = b.dataset.pm; if (R.pmodo === 'surpresa') { R.presente = ''; R.brinquedo = null; R.cor = null; R.presenteLivre = false; } document.querySelectorAll('[data-pm]').forEach(function (x) { x.classList.toggle('on', x === b); }); atualizar(); avancar(300); }; });
+    } },
+    { id: 'presente', n: 6, pulaSe: function () { return R.pmodo === 'surpresa'; }, ok: function () { return !!R.brinquedo || R.presente.trim().length > 1; }, pular: true, html: function () {
+      return resumoQ('s7-escrevendo') + '<h1>O que ' + o() + ' ' + nomeTxt() + ' pediu de presente?</h1><p class="sub">O Papai Noel desenha e escreve o pedido no vídeo.</p><div class="pres">' +
+        PRESENTES.map(function (q) { return '<button class="pr' + (R.brinquedo === q[0] ? ' on' : '') + '" data-p="' + q[0] + '"><img src="' + P_URL + q[0] + '.png" alt="" loading="lazy"><span>' + q[1] + '</span></button>'; }).join('') + '</div>' +
+        '<div id="cores"' + (R.brinquedo ? '' : ' hidden') + '><span class="rot">De que cor?</span><div class="cores">' +
+        COR_LISTA.map(function (k) { return '<button class="cor' + (R.cor === k[0] ? ' on' : '') + '" data-cor="' + k[0] + '" style="background:' + k[1] + '" aria-label="' + k[0] + '"></button>'; }).join('') + '</div></div>' +
+        '<span class="rot">Quer escrever do seu jeito? <span style="font-weight:500;color:#8a8478">(opcional)</span></span><input class="campo" id="f-pres" maxlength="50" placeholder="Ex.: bicicleta azul com cestinha" value="' + esc(R.presenteLivre ? R.presente : '') + '">';
+    }, ligar: function () {
+      function texto() { if (R.presenteLivre) return; var q = PRESENTES.filter(function (x) { return x[0] === R.brinquedo; })[0]; R.presente = q ? q[3] + (R.cor ? ' ' + corDe(R.cor, q[2]) : '') : ''; }
+      document.querySelectorAll('[data-p]').forEach(function (b) { b.onclick = function () { R.brinquedo = b.dataset.p; document.querySelectorAll('[data-p]').forEach(function (x) { x.classList.toggle('on', x === b); }); $('cores').hidden = false; texto(); atualizar(); }; });
+      document.querySelectorAll('[data-cor]').forEach(function (b) { b.onclick = function () { R.cor = b.dataset.cor; document.querySelectorAll('[data-cor]').forEach(function (x) { x.classList.toggle('on', x === b); }); texto(); atualizar(); }; });
+      var f = $('f-pres'); f.oninput = function () { R.presenteLivre = f.value.trim().length > 0; if (R.presenteLivre) R.presente = f.value; else texto(); atualizar(); };
+    } },
+    /* combinados (28/11/2026, pedido do dono): até 3, como as conquistas; cada um vira um "Combinado?" no vídeo */
+    { id: 'combinado', n: 7, ok: function () { return R.combinados.length > 0; }, pular: true, html: function () {
+      var todas = (dados && dados.combinados) || [], ver = VER_TODOS.combinados || todas.slice(5).some(function (q) { return R.combinados.indexOf(q.id) >= 0; });
+      var vis = ver ? todas : todas.slice(0, 5);
+      return resumoQ('s9-tchau') + '<h1>Que combinados o Papai Noel faz com ' + o() + ' ' + nomeTxt() + ' para o ano que vem?</h1><p class="sub">Ele pede com carinho e fecha cada um com um “Combinado?”. Escolha até 3.</p><div>' +
+        vis.map(function (q) { return '<button class="op grande' + (R.combinados.indexOf(q.id) >= 0 ? ' on' : '') + '" data-cb="' + q.id + '">' + esc(q.rotulo) + '</button>'; }).join('') + '</div>' +
+        (!ver && todas.length > 5 ? '<button class="mais" data-mais="combinados">Ver mais opções (' + (todas.length - 5) + ')</button>' : '');
+    }, ligar: function () {
+      var m = document.querySelector('[data-mais]'); if (m) m.onclick = function () { VER_TODOS.combinados = true; render(); };
+      document.querySelectorAll('[data-cb]').forEach(function (b) { b.onclick = function () {
+        var id = b.dataset.cb, i = R.combinados.indexOf(id);
+        if (i >= 0) R.combinados.splice(i, 1); else { if (R.combinados.length >= 3) R.combinados.shift(); R.combinados.push(id); }
+        document.querySelectorAll('[data-cb]').forEach(function (x) { x.classList.toggle('on', R.combinados.indexOf(x.dataset.cb) >= 0); }); atualizar();
+      }; });
+    } },
+    { id: 'foto', n: 8, ok: function () { return !!R.foto; }, pular: true, html: function () {
+      return resumoQ('s4-livro') + '<h1>Quer a foto d' + o() + ' ' + nomeTxt() + ' no Livro Mágico?</h1><p class="sub">Ela aparece brilhando no livro do Papai Noel. É opcional.</p>' +
+        '<label class="foto" id="foto"><input type="file" accept="image/*" hidden id="f-foto">' + (R.foto ? '<img src="' + R.foto + '" alt=""><span>✅ Foto pronta · toque para trocar</span>' : '<span style="font-size:34px">📷</span><span>Escolher uma foto do rosto</span>') + '</label>' +
+        '<p class="priv">🔒 A foto é reduzida no seu celular, usada só no vídeo e apagada depois do Natal.</p><div class="erro" id="foto-erro"></div>';
+    }, ligar: function () {
+      var inp = $('f-foto'); inp.onchange = function () {
+        var f = inp.files && inp.files[0]; if (!f) return; $('foto-erro').textContent = '';
+        reduzir(f).then(function (d) { R.foto = d; render(); }).catch(function (e) { $('foto-erro').textContent = e.message; });
+      };
+    } },
+    { id: 'cert', resp: true, html: function () {
+      return '<h1>O Papai Noel vai dar um certificado oficial para ' + o() + ' ' + nomeTxt() + '!</h1>' +
+        '<div class="cert"><div class="pa"><img class="az e" src="' + DECO + 'azevinho.png" alt=""><img class="az d" src="' + DECO + 'azevinho.png" alt="">' +
+        '<p class="pn">Polo Norte</p><h3>Certificado Oficial</h3><span class="faixa">Lista dos Bem-Comportados</span><p>O Papai Noel certifica que</p><div class="n">' + nomeTxt() + '</div><p>' +
+        (R.genero === 'f' ? 'é uma menina muito bem-comportada' : 'é um menino muito bem-comportado') + '</p><p>e está na lista do Natal de ' + new Date().getFullYear() + '!</p>' +
+        '<div class="rod"><span class="ass">Papai Noel<small>assinatura</small></span><span class="sl"><span><b>★</b>APROVADO<br>' + new Date().getFullYear() + '</span></span></div>' +
+        '<img class="bx noel" src="' + DECO + 'papai-noel.png" alt=""><img class="bx pres" src="' + DECO + 'presentes.png" alt=""><img class="bx rena" src="' + DECO + 'rena.png" alt=""></div></div>' +
+        '<div class="gratis"><s>R$ 7,90</s><b>🎁 GRÁTIS COM O VÍDEO</b></div>';
+    } },
+    { id: 'telas', resp: true, pulaSe: function () { return true; }, html: function () {   // tirada a pedido do dono (27/11)
+      return '<h1>O vídeo d' + o() + ' ' + nomeTxt() + ' em qualquer tela 📺</h1><p class="sub">Assista na TV da sala, no celular ou no tablet e mande para a família toda.</p>' +
+        noelVid('s8-oficina', true) +
+        '<div class="telas"><div><span>📺</span>Smart TV</div><div><span>📱</span>Celular</div><div><span>💻</span>Computador</div><div><span>🔗</span>Link seu</div></div>';
+    } },
+    { id: 'gerando', html: function () {
+      return '<div style="min-height:60vh"></div>';   // a animação (carregando.js) cobre a tela
+    }, ligar: gerar },
+    { id: 'previa', html: function () {
+      return '<span class="selo pronto">✓ O vídeo d' + o() + ' ' + nomeTxt() + ' está pronto</span><h1 style="margin-top:4px">Veja a prévia grátis</h1><p class="sub">Aumente o som 🔊</p>' +
+        '<div class="palco" id="palco"><button class="play" id="play" hidden aria-label="Ver a prévia">▶</button></div><button class="link-nao" id="rever" hidden>↺ Ver a prévia de novo</button>';
+    }, ligar: mostrarPrevia, botao: function () { return '🎁 Quero o vídeo d' + o() + ' ' + nomeTxt(); } },
+    { id: 'plano', html: function () {
+      var c = OFD.curto || {}, k = OFD.completo || {};
+      return '<h1>Como você quer o vídeo d' + o() + ' ' + nomeTxt() + '?</h1><p class="sub">Pagamento único no Pix. Pronto na hora.</p>' +
+        '<button class="plano' + (C.plano === 'completo' ? ' on' : '') + '" data-pl="completo"><span class="tag">⭐ O mais escolhido</span><h3>Vídeo completo<span class="bola"></span></h3>' +
+        '<p>Cerca de 1 minuto e meio de magia, do jeito que você montou.</p><ul><li>O Papai Noel chama ' + o() + ' ' + nomeTxt() + ' pelo nome 3 vezes</li><li>Livro Mágico com a idade' + (R.foto ? ' e a foto' : '') + '</li><li>As conquistas do ano, com orgulho</li><li>O presente que pediu, escrito pelo Papai Noel</li><li>🎁 Certificado oficial de bem-comportado</li></ul>' +
+        '<div class="pr2">' + (k.preco_original ? '<s>' + brl(k.preco_original) + '</s>' : '') + '<b>' + (k.preco ? brl(k.preco) : '…') + '</b></div></button>' +
+        '<button class="plano' + (C.plano === 'curto' ? ' on' : '') + '" data-pl="curto"><h3>Recadinho<span class="bola"></span></h3>' +
+        '<p>Um vídeo curto: o Papai Noel abre a cartinha, chama ' + o() + ' ' + nomeTxt() + ' pelo nome e deseja Feliz Natal.</p><ul><li>O nome na voz do Papai Noel</li><li class="nao">Sem Livro Mágico, conquistas e presente</li><li class="nao">Sem certificado</li></ul>' +
+        '<div class="pr2"><b>' + (c.preco ? brl(c.preco) : '…') + '</b></div></button>';
+    }, ligar: function () {
+      carregarOfertas();
+      document.querySelectorAll('[data-pl]').forEach(function (b) { b.onclick = function () { C.plano = b.dataset.pl; C.upgrade = false; document.querySelectorAll('[data-pl]').forEach(function (x) { x.classList.toggle('on', x === b); }); atualizar(); }; });
+    }, ok: function () { return !!(OFD.curto && OFD.completo); } },
+    { id: 'upgrade', pulaSe: function () { return C.plano !== 'curto' || !OFD.upgrade || !OFD.curto; }, html: function () {
+      var c = OFD.curto, u = OFD.upgrade;
+      return '<div class="espera"><span class="grande">🎁</span><h1>Espera! O Papai Noel liberou um desconto para ' + o() + ' ' + nomeTxt() + '</h1><p class="sub">Para não deixar o Natal d' + o() + ' ' + nomeTxt() + ' pela metade, o vídeo completo, com o Livro Mágico, as conquistas, o presente e o certificado, sai por só mais <b>' + brl(u.preco - c.preco) + '</b>.</p>' +
+        '<div class="compara"><div><b>Recadinho</b>Só o nome e o Feliz Natal<br><br><b style="color:#16202e">' + brl(c.preco) + '</b></div><div class="bom"><b>Completo ⭐</b>Tudo o que você montou<br><br><s style="color:#9a948a">' + brl((OFD.completo || {}).preco || 0) + '</s> <b style="display:inline;color:#1e7d46">' + brl(u.preco) + '</b></div></div>' +
+        '<button class="link-nao" id="sem-up">Não, quero só o Recadinho de ' + brl(c.preco) + '</button></div>';
+    }, ligar: function () { $('sem-up').onclick = function () { C.upgrade = false; seguir(); }; },
+      botao: function () { return '✨ Quero o completo por ' + brl(OFD.upgrade.preco); }, acao: function () { C.upgrade = true; seguir(); }, verde: true },
+    { id: 'qtd', html: function () {
+      var of = ofAtual(), k2 = kidBump(of, 2), k3 = kidBump(of, 3);
+      var op = function (n, ic, t, sub) { return '<button class="qtd' + (C.qtd === n ? ' on' : '') + '" data-q="' + n + '"><span class="ic">' + ic + '</span><span><b>' + t + '</b><small>' + sub + '</small></span><span class="bola"></span></button>'; };
+      return '<h1>Mais alguma criança vai ganhar o vídeo?</h1><p class="sub">Irmãos e primos ganham o próprio vídeo, com o nome deles, no mesmo link.</p>' +
+        op(1, '🎁', 'Só ' + o() + ' ' + nomeTxt(), 'Já está incluído') +
+        (k2 ? op(2, '🎁🎁', '2 crianças', '+ ' + brl(k2.preco) + ' pela 2ª') : '') +
+        (k2 && k3 ? op(3, '🎁🎁🎁', '3 crianças', '+ ' + brl(k2.preco + k3.preco) + ' pelas outras 2') : '') +
+        '<p class="priv">Em seguida você conta sobre cada uma, rapidinho, como fez com ' + o() + ' ' + nomeTxt() + '.</p>';
+    }, ligar: function () { document.querySelectorAll('[data-q]').forEach(function (b) { b.onclick = function () { C.qtd = +b.dataset.q; document.querySelectorAll('[data-q]').forEach(function (x) { x.classList.toggle('on', x === b); }); }; }); } },
+    { id: 'extras', pulaSe: function () { return !bumpsDe(ofAtual()).length; }, html: function () {
+      return '<h1>Quer deixar o Natal ' + nomesDaCompra() + ' ainda mais especial?</h1><p class="sub">Opcional. Chega junto com o vídeo, no mesmo link.</p>' +
+        bumpsDe(ofAtual()).map(function (b) {
+          return '<button class="extra' + (C.extras.indexOf(b.codigo) >= 0 ? ' on' : '') + '" data-ex="' + b.codigo + '">' + (b.imagem && !/banner\/checkout\.jpg/.test(b.imagem) ? '<img src="' + esc(b.imagem) + '" alt="" loading="lazy">' : '<span class="ico">' + (ICONE[b.codigo] || '🎁') + '</span>') +
+            '<div class="tx"><b>' + esc(b.titulo) + '</b><p>' + esc(b.descricao) + '</p><div class="pe"><span class="pp">' + (b.preco_original ? '<s>' + brl(b.preco_original) + '</s>' : '') + '<em>' + brl(b.preco) + '</em></span><span class="ad">Adicionar<span class="bola"></span></span></div></div></button>';
+        }).join('');
+    }, ligar: function () {
+      document.querySelectorAll('[data-ex]').forEach(function (b) { b.onclick = function () { var k = b.dataset.ex, i = C.extras.indexOf(k); if (i >= 0) C.extras.splice(i, 1); else C.extras.push(k); b.classList.toggle('on', i < 0); atualizar(); }; });
+    }, botao: function () { return C.extras.length ? 'Continuar' : 'Continuar sem adicionais'; } },
+    { id: 'dados', html: function () {
+      var p = itensDoPedido(), cpf = ofAtual().pedir_cpf;
+      return '<h1>Falta pouco para garantir ' + (C.qtd > 1 ? 'os vídeos ' + nomesDaCompra() : 'o vídeo d' + o() + ' ' + nomeTxt()) + '. Finalize o pedido!</h1>' +
+        '<div class="ck"><p class="ck-h"><i>1</i>Seus dados</p><div class="campos">' +
+        '<label for="c-nome">Nome completo</label><input class="campo" id="c-nome" autocomplete="name" value="' + esc(C.nome) + '" placeholder="Digite seu nome completo"><div class="msg" id="m-nome"></div>' +
+        '<label for="c-email">E-mail</label><input class="campo" id="c-email" type="email" inputmode="email" autocomplete="email" value="' + esc(C.email) + '" placeholder="Onde você vai receber o vídeo"><div class="msg" id="m-email"></div>' +
+        '<label for="c-tel">Celular / WhatsApp</label><input class="campo" id="c-tel" inputmode="tel" autocomplete="tel" value="' + esc(C.tel) + '" placeholder="(00) 00000-0000"><div class="msg" id="m-telefone"></div>' +
+        (cpf ? '<label for="c-cpf">CPF</label><input class="campo" id="c-cpf" inputmode="numeric" value="' + esc(C.cpf) + '" placeholder="000.000.000-00"><div class="msg" id="m-cpf"></div>' : '') +
+        '</div></div>' +
+        '<div class="ck"><p class="ck-h"><i>2</i>Forma de pagamento</p>' +
+        '<div class="ck-pix"><span class="lg">' + PIX_SVG + '</span><span><b>Pix</b><small>Liberação na hora</small></span><span class="ok">✓</span></div>' +
+        '<ol class="ck-passos"><li><span>1</span><div><b>Gere o código Pix</b><p>Ao finalizar, você vê o QR Code e o código copia e cola.</p></div></li>' +
+        '<li><span>2</span><div><b>Pague no app do seu banco</b><p>Abra a área Pix, escaneie o QR Code ou cole o código.</p></div></li>' +
+        '<li><span>3</span><div><b>Pronto, vídeo liberado</b><p>O vídeo abre na hora, nesta tela, e o link chega no seu e-mail.</p></div></li></ol></div>' +
+        '<div class="ck"><div class="resumo"><p class="rt">Resumo do pedido <span>🔒 Seguro</span></p>' + p.it.map(function (x) { return '<div><span>' + esc(x[0]) + '</span><span class="vl">' + (x[2] > x[1] ? '<s>' + brl(x[2]) + '</s>' : '') + brl(x[1]) + '</span></div>'; }).join('') +
+        (p.desconto > 0 ? '<div class="sub2"><span>Subtotal</span><span>' + brl(p.cheio) + '</span></div><div class="desc"><span>Desconto de Natal</span><span>- ' + brl(p.desconto) + '</span></div>' : '') +
+        '<div class="tot"><span>Total' + (p.desconto > 0 ? ' <em>-' + Math.round(100 * p.desconto / p.cheio) + '%</em>' : '') + '</span><span>' + brl(p.total) + '</span></div><p class="avista">à vista no Pix</p></div></div>' +
+        '<div class="erro" id="pg-erro"></div>';
+    }, ligar: function () {
+      if (ofAtual().gateway === 'mercadopago' && !document.getElementById('mp-sec')) { var sc = document.createElement('script'); sc.id = 'mp-sec'; sc.src = 'https://www.mercadopago.com/v2/security.js'; sc.setAttribute('view', 'checkout'); sc.async = true; document.head.appendChild(sc); }
+      var tel = $('c-tel');
+      tel.oninput = function () { var d = tel.value.replace(/\D/g, ''); if (d.length > 11 && d.slice(0, 2) === '55') d = d.slice(2); d = d.slice(0, 11);   /* quem digita o +55 do país perdia os 2 últimos dígitos (27/11) */ tel.value = d.length > 6 ? '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4) : d.length > 2 ? '(' + d.slice(0, 2) + ') ' + d.slice(2) : d; atualizar(); };
+      ['c-nome', 'c-email', 'c-cpf'].forEach(function (id) { if ($(id)) $(id).oninput = atualizar; });
+    },
+      botaoHtml: function () { return ICO.cadeado + 'Finalizar pagamento' + ICO.seta; }, fim: true, acao: pagar, verde: true },
+    { id: 'pix', html: function () {
+      var x = C.pix;
+      return '<div class="pix"><h1>Pague no Pix e o vídeo abre na hora</h1><span class="espera-pg"><i></i>Aguardando o Pix <span id="pix-t"></span></span>' +
+        '<div class="qr">' + (x.qr_base64 ? '<img src="data:image/png;base64,' + x.qr_base64 + '" alt="QR Code do Pix">' : x.qr_imagem ? '<img src="' + esc(x.qr_imagem) + '" alt="QR Code do Pix">' : '') + '</div>' +
+        '<p style="margin:0;font-weight:800">Total: ' + brl(C.pedido.total) + '</p>' +
+        '<div class="cod"><span id="pix-cod">' + esc(x.qr_code) + '</span></div>' +
+        '<ol><li>Toque em <b>Copiar código Pix</b></li><li>No app do seu banco, entre no Pix e escolha <b>Pix Copia e Cola</b></li><li>Cole o código e confirme. Esta tela muda sozinha 🎅</li></ol>' +
+        (C.voltou ? '<button class="link-nao" id="pix-novo">Fazer outro vídeo</button>' : '') + '</div>';
+    }, ligar: function () { if ($('pix-novo')) $('pix-novo').onclick = function () { esquecerPix(); location.reload(); }; esperarPix(); }, botao: function () { return '📋 Copiar código Pix'; }, acao: copiarPix, verde: true },
+    { id: 'pago', html: function () {
+      return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1><p class="sub">O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado. Mandamos o link para ' + esc(C.email) + ' também.</p>' +
+        (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
+        noelVid('s9-tchau', true) + '</div>';
+    }, ligar: function () { esquecerPix(); som('festa'); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = 'https://recado.mundocentral.online/?r=' + token; }, verde: true },
+  ];
+  var TOTAL = 8;
+  // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
+  // JSON "tw-etapas" no fim da página, que o painel lê para mostrar o funil.
+  var ETAPA = { nome: 2, carta: 3, remetente: 4, idade: 5, conq: 6, orgulho: 7, pmodo: 8, presente: 9, combinado: 10, foto: 11, cert: 12, telas: 13,
+    previa: 14, plano: 15, upgrade: 16, qtd: 17, extras: 18, dados: 19, pix: 20, pago: 21 };
+
+  function reduzir(arq) {
+    return new Promise(function (ok, erro) {
+      if (!/^image\//.test(arq.type)) return erro(new Error('Escolha uma foto.'));
+      var url = URL.createObjectURL(arq), im = new Image();
+      im.onload = function () {
+        var s = Math.min(1, 640 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+        c.width = Math.round(im.width * s); c.height = Math.round(im.height * s);
+        var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c.toDataURL('image/jpeg', 0.82));
+      };
+      im.onerror = function () { URL.revokeObjectURL(url); erro(new Error('Não consegui abrir essa foto. Tente outra.')); };
+      im.src = url;
+    });
+  }
+
+  /* urgência: 14 minutos a partir da 1ª vez que a prévia aparece (guardado na aba) */
+  var URG = ['previa', 'plano', 'upgrade', 'qtd', 'extras', 'dados'], urgFim = 0, urgTimer = null;
+  (function () { var m = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'], d = new Date(); $('urg-dia').textContent = d.getDate() + ' de ' + m[d.getMonth()]; })();
+  function urgencia(id) {
+    var on = URG.indexOf(id) >= 0; $('urg').hidden = !on; if (!on) return;
+    if (!urgFim) { try { urgFim = +sessionStorage.getItem('recado_urg') || 0; } catch (e) {} if (!urgFim || urgFim < Date.now()) { urgFim = Date.now() + (14 * 60 + 27) * 1000; try { sessionStorage.setItem('recado_urg', urgFim); } catch (e) {} } }
+    if (urgTimer) return;
+    var tick = function () { var r = Math.max(0, Math.round((urgFim - Date.now()) / 1000)); $('urg-rel').textContent = ('0' + Math.floor(r / 60)).slice(-2) + ':' + ('0' + r % 60).slice(-2); };
+    tick(); urgTimer = setInterval(tick, 1000);
+  }
+  /* InitiateCheckout (27/11/2026): o Pix é gerado aqui dentro, sem clique em link para o pay., então o acionador do GTM
+     ("begin_checkoutt") nunca disparava, e sem IC a Stape não grava a ficha do visitante: a compra não ia para a Meta.
+     Agora o quiz empurra "quiz_checkout" (acionador do GTM web ligado às tags de IC da Meta, GA4/servidor e TikTok)
+     uma vez por sessão: ao entrar na escolha do plano (depois de "Quero o vídeo") ou, se faltou, ao gerar o Pix. */
+  function ic() {
+    try { if (sessionStorage.getItem('recado_ic')) return; sessionStorage.setItem('recado_ic', '1'); } catch (e) { if (ic.foi) return; }
+    ic.foi = true;
+    (window.dataLayer = window.dataLayer || []).push({ event: 'quiz_checkout', mp_oferta: 'recado-papai-noel' });
+  }
+  function render() {
+    var t = TELAS[passo];
+    $('main').innerHTML = '<div class="tela">' + t.html() + (t.pular ? '<button class="pular" id="pular">Pular esta pergunta</button>' : '') + '</div>';
+    if (t.pular) $('pular').onclick = function () { if (t.id === 'conq') R.conquistas = []; if (t.id === 'presente') { R.presente = ''; R.brinquedo = null; R.cor = null; R.presenteLivre = false; } if (t.id === 'foto') R.foto = null; if (t.id === 'combinado') R.combinados = []; seguir(); };
+    $('voltar').disabled = passo === 0 || ['gerando', 'previa', 'pix', 'pago'].indexOf(t.id) >= 0;
+    var n = t.n || (TELAS.slice(0, passo).reverse().filter(function (x) { return x.n; })[0] || {}).n || 0;
+    $('cont').textContent = t.n ? (EX ? (EX + 1) + 'ª · ' : '') + t.n + ' / ' + TOTAL : '';
+    $('prog').style.width = Math.round(100 * Math.sqrt((passo + 1) / TELAS.length)) + '%';   // anda rápido no começo
+    $('rodape').hidden = t.id === 'gerando';
+    urgencia(t.id);
+    if (t.id === 'plano') ic();
+    if (ETAPA[t.id] && window.track) try { window.track(ETAPA[t.id] + (EX ? 100 * EX : 0)); } catch (e) {}   // funil do quiz no MuskPage
+    $('seguir').classList.toggle('fim', !!t.fim);
+    var sl = $('selos'), ck = t.id === 'dados' || t.id === 'pix'; sl.hidden = !ck;
+    if (ck) sl.innerHTML = '<p class="ck-selos"><span>' + ICO.cadeado + 'Pagamento seguro</span><span>' + ICO.escudo + 'Dados protegidos</span></p><p class="ck-mp">Pagamento processado com segurança via Pix</p>';
+    $('seguir').classList.toggle('verde', !!t.verde); $('seguir').classList.toggle('pula', ['previa', 'plano', 'upgrade', 'dados'].indexOf(t.id) >= 0);
+    clearTimeout(autoT); rendEm = Date.now(); $('dica').hidden = true;
+    if (t.ligar) t.ligar();
+    atualizar();
+    window.scrollTo(0, 0);
+  }
+  function atualizar() {
+    var t = TELAS[passo], b = $('seguir');
+    // Pix sendo gerado: nada destrava nem redesenha o botão (o teclado que fecha dispara "input" depois do toque).
+    if (C.gerando) { b.disabled = true; b.dataset.h = ''; b.textContent = 'Gerando o Pix…'; return; }
+    // Só redesenha se mudou: trocar o ícone no meio do toque faz o navegador descartar o clique (30/11/2026).
+    if (t.botaoHtml) { var bh = t.botaoHtml(); if (b.dataset.h !== bh || !b.firstElementChild) { b.innerHTML = bh; b.dataset.h = bh; } }
+    else b.textContent = t.botao ? t.botao() : t.id === 'cert' || t.id === 'telas' ? 'Ver a prévia do vídeo 🎅' : 'Continuar';
+    b.disabled = false; b.classList.toggle('off', t.ok ? !t.ok() : false);
+    if (!b.classList.contains('off')) $('dica').hidden = true;
+  }
+  /* toque no botão apagado: diz o que falta e treme a pergunta (antes era um clique morto) */
+  function falta(t) {
+    var msg = t.id === 'nome' ? (R.nome.trim().length < 2 ? 'Digite o nome da criança 👆' : !R.genero ? 'Escolha menino ou menina 👆' : 'Use só letras no nome 👆')
+      : t.id === 'plano' ? 'Carregando os preços, um instante…' : t.id === 'foto' ? 'Escolha uma foto, ou toque em “Pular esta pergunta”'
+      : t.pular ? 'Escolha uma opção acima, ou toque em “Pular” 👆' : 'Escolha uma opção acima 👆';
+    var d = $('dica'); d.textContent = msg; d.hidden = false;
+    var alvo = document.querySelector('.tela .campo, .tela .chips, .tela .gen, .tela .idades, .tela .pres, .tela .op') ;
+    var tela = document.querySelector('.tela'); tela.classList.remove('treme'); void tela.offsetWidth; tela.classList.add('treme');
+    if (alvo) alvo.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    if (t.id === 'nome' && R.nome.trim().length < 2) setTimeout(function () { $('f-nome').focus(); }, 300);
+    if (t.id === 'plano') carregarOfertas(true);
+  }
+  /* auto-avanço depois de escolher: só se a pessoa ainda estiver na mesma tela (toque duplo não pula duas) */
+  var autoT = null, rendEm = 0;
+  function avancar(ms) { var p = passo; clearTimeout(autoT); autoT = setTimeout(function () { if (passo === p) seguir(); }, ms); }
+  function idx(id) { return TELAS.map(function (x) { return x.id; }).indexOf(id); }
+  function irCrianca(i, tela) { EX = i; R = crianca(i); passo = idx(tela); som('seguir'); render(); }
+  function seguir() {
+    if (passo >= TELAS.length - 1) return;
+    var id = TELAS[passo].id;
+    if (id === 'nome') R.nome = nomeFinal(R.nome);
+    if (id === 'qtd' && C.qtd > 1) { RS.length = Math.max(RS.length, C.qtd); irCrianca(1, 'nome'); return; }
+    if (EX) {
+      var k = FILHO.indexOf(id);
+      while (k >= 0 && k < FILHO.length - 1) { k++; var tt = TELAS[idx(FILHO[k])]; if (!(tt.pulaSe && tt.pulaSe())) { passo = idx(FILHO[k]); som('seguir'); render(); return; } }
+      if (EX < C.qtd - 1) { irCrianca(EX + 1, 'nome'); return; }
+      EX = 0; R = RS[0]; passo = idx('qtd');   // e cai no próximo passo normal (adicionais ou dados)
+    }
+    if (vozAudio) vozAudio.pause();
+    if (player && TELAS[passo].id === 'previa') try { player.parar(); } catch (e) {}
+    passo++; while (TELAS[passo].pulaSe && TELAS[passo].pulaSe() && passo < TELAS.length - 1) passo++;
+    som('seguir'); render();
+  }
+  function tocou() { var t = TELAS[passo]; if ($('seguir').disabled || Date.now() - rendEm < 350) return; if ($('seguir').classList.contains('off')) { falta(t); return; } if (t.acao) t.acao(); else seguir(); }
+  /* "Finalizar pagamento" nunca perde o 1º toque: se o teclado fechar e a tela andar no meio dele, o navegador não manda o
+     "click". Toque parado que começou e terminou no botão vale, mesmo sem o click. Rolar a página cancela (pointercancel). */
+  var toque = null, toqueT = null;
+  $('seguir').addEventListener('pointerdown', function (e) { toque = e.isPrimary && TELAS[passo].fim ? { id: e.pointerId, x: e.clientX, y: e.clientY, t: Date.now(), p: passo } : null; });
+  $('seguir').addEventListener('pointercancel', function () { toque = null; });
+  $('seguir').addEventListener('pointerup', function (e) {
+    var a = toque; toque = null; clearTimeout(toqueT);
+    if (!a || a.id !== e.pointerId || Date.now() - a.t > 800 || Math.abs(e.clientX - a.x) > 12 || Math.abs(e.clientY - a.y) > 12) return;
+    toqueT = setTimeout(function () { if (passo === a.p) tocou(); }, 120);
+  });
+  $('seguir').onclick = function () { clearTimeout(toqueT); tocou(); };
+  $('voltar').onclick = function () {
+    var id = TELAS[passo].id;
+    if (EX) {
+      var k = FILHO.indexOf(id);
+      while (k > 0) { k--; var tv = TELAS[idx(FILHO[k])]; if (!(tv.pulaSe && tv.pulaSe())) { passo = idx(FILHO[k]); render(); return; } }
+      if (EX > 1) { EX--; R = RS[EX]; passo = idx('foto'); render(); return; }
+      EX = 0; R = RS[0]; passo = idx('qtd'); render(); return;
+    }
+    if (C.qtd > 1 && (id === 'extras' || (id === 'dados' && TELAS[idx('extras')].pulaSe()))) { EX = C.qtd - 1; R = RS[EX]; passo = idx('foto'); render(); return; }
+    if (passo <= 0) return; passo--;
+    while (passo > 0 && TELAS[passo].pulaSe && TELAS[passo].pulaSe()) passo--;
+    if (TELAS[passo].id === 'gerando') passo--;   // volta da prévia para as perguntas não regrava o recado
+    render();
+  };
+
+  /* ── grava o recado e prepara a prévia enquanto a animação roda (mín. ~6 s) ── */
+  var criado = null, carregando = null;
+  function criarRecado() {
+    token = '';   // o recado antigo (de outra visita) nunca pode ser o que esta compra paga
+    var c = dadosCrianca(RS[0]); delete c.foto;
+    return fetch('https://recado.mundocentral.online/api/criar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ crianca: c, foto: RS[0].foto, site: $('site').value, versao: 2 }) }).then(function (r) { return r.json(); })
+      .then(function (j) { if (j.ok) { token = j.r; try { localStorage.setItem('recado_r', token); } catch (e) {} } return j; })
+      .catch(function () { return { ok: false }; });
+  }
+  function gerar() {
+    carregando = RecadoCarregando.mostrar(null, { nome: R.nome.trim(), genero: R.genero, minimo: 6500 });
+    criado = criarRecado();
+    criado.then(function () { seguir(); });   // a prévia monta por baixo; a animação some quando ela está pronta
+  }
+
+  function mostrarPrevia() {
+    $('rodape').hidden = false;
+    carregarOfertas(); ligarRc();
+    var c = { nome: R.nome.trim(), genero: R.genero, idade: R.idade, conquistas: R.conquistas, presente: R.presente, foto: R.foto };
+    RecadoNoel2.criar($('palco'), { crianca: c, dados: dados, previa: true, aoFimPrevia: fimPrevia }).then(function (p) {
+      player = p; var pl = $('play');
+      var ld = carregando; carregando = null; (ld ? ld.concluir() : Promise.resolve()).then(function () { pl.hidden = false; });
+      pl.onclick = function (e) { e.stopPropagation(); pl.hidden = true; var cd = document.querySelector('.cadeado'); if (cd) cd.remove(); p.tocar(); };
+      // vídeo parado com ▶ = toca; tocando ou bloqueado = vai para o pagamento
+      $('palco').onclick = function () { if (!pl.hidden) { pl.click(); return; } if (Date.now() - rendEm > 350) seguir(); };
+    });
+  }
+  /* 1% da largura do vídeo, para o bloqueio caber em qualquer iPhone (container query não existe antes do iOS 16) */
+  function medirPalco() { var pal = $('palco'); if (pal) pal.style.setProperty('--u', (pal.clientWidth / 100) + 'px'); }
+  addEventListener('resize', medirPalco);
+  function fimPrevia() {
+    var pal = $('palco'); if (!pal || pal.querySelector('.cadeado')) return; medirPalco();
+    var d = document.createElement('div'); d.className = 'cadeado';
+    d.innerHTML = '<span class="faixa-b">🔒 VÍDEO BLOQUEADO</span><span class="tranca">🔒</span><p>O resto do vídeo d' + o() + ' ' + nomeTxt() + ' está bloqueado</p>' +
+      '<small>Livro Mágico · conquistas · presente · certificado</small><button class="abrir" type="button">🔓 Desbloquear o vídeo</button>';
+    pal.appendChild(d);
+    $('play').hidden = true;
+    var rv = $('rever'); rv.hidden = false;
+    rv.onclick = function () { rv.hidden = true; d.remove(); if (player) player.tocar(); };   // o toque no cadeado sobe para o palco = pagamento
+  }
+
+  /* ── Pix dentro do quiz ── */
+  function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
+  function fallback() { try { var u = new URL(PAY + '/c/' + (ofAtual().codigo || OF.completo)); u.search = location.search; if (/^[a-f0-9]{24}$/.test(token)) u.searchParams.set('rc', token); return u.toString(); } catch (e) { return PAY + '/c/' + OF.completo; } }
+  function irPara(id) { passo = TELAS.map(function (x) { return x.id; }).indexOf(id); render(); }
+  function recadoOk() { return /^[a-f0-9]{24}$/.test(token); }
+  function semPagar(html) { C.gerando = false; atualizar(); $('pg-erro').innerHTML = html; $('pg-erro').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function pagar() {
+    if (C.gerando) return;
+    var p = itensDoPedido(), q = new URLSearchParams(location.search);
+    ['nome', 'email', 'telefone', 'cpf'].forEach(function (k) { var m = $('m-' + k); if (m) m.textContent = ''; var f = $('c-' + (k === 'telefone' ? 'tel' : k)); if (f) f.classList.remove('err'); });
+    $('pg-erro').textContent = '';
+    C.nome = $('c-nome').value.trim(); C.email = $('c-email').value.trim(); C.tel = $('c-tel').value; C.cpf = $('c-cpf') ? $('c-cpf').value : '';
+    // botão nunca fica morto: falta algo = mostra o que falta e leva até o campo
+    var falta = [];
+    if (C.nome.split(/\s+/).length < 2) falta.push(['nome', 'nome', 'Digite seu nome e sobrenome']);
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(C.email)) falta.push(['email', 'email', 'Digite um e-mail válido']);
+    if (C.tel.replace(/\D/g, '').length < 10) falta.push(['tel', 'telefone', 'Digite o WhatsApp com DDD']);
+    if (falta.length) { falta.forEach(function (f) { $('c-' + f[0]).classList.add('err'); $('m-' + f[1]).textContent = f[2]; }); var c1 = $('c-' + falta[0][0]); c1.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(function () { c1.focus(); }, 350); return; }
+    C.gerando = true; atualizar();
+    // Faltou o preço ou o recado (internet falhou antes): busca agora, no mesmo toque.
+    Promise.all([p.of.ft ? 0 : carregarOfertas(), recadoOk() ? 0 : criarRecado()]).then(function () {
+      p = itensDoPedido();
+      if (!recadoOk()) { semPagar('Não conseguimos salvar as respostas agora e nada foi cobrado. Espere um minutinho e toque em Finalizar de novo. Suas respostas continuam aqui.'); return; }
+      if (!p.of.ft) { semPagar('Não consegui preparar o pagamento. Tente de novo ou <a href="' + esc(fallback()) + '">pague em outra página</a>.'); return; }
+      ic(); enviarPedido(p, q);
+    });
+  }
+  function enviarPedido(p, q) {
+    var extras = RS.slice(1, C.qtd).map(dadosCrianca);
+    var antes = extras.length ? fetch('https://recado.mundocentral.online/api/espera', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: token, criancas: extras }) })
+      .then(function (r) { return r.json(); }) : Promise.resolve({ ok: true });
+    antes.then(function (e) {
+      if (!e.ok) { semPagar(esc(e.error || 'Não conseguimos salvar os dados das outras crianças. Tente de novo.')); throw 0; }
+    }).then(function () { gerarPix(p, q, true); }).catch(function (x) { if (x !== 0) semPagar('Sem conexão. Tente de novo.'); });
+  }
+  function gerarPix(p, q, tentar) {
+    var corpo = { oferta: p.of.codigo, ft: p.of.ft, metodo: 'pix', bumps: p.ids, nome: C.nome, email: C.email, telefone: C.tel, cpf: C.cpf, site: $('site').value,
+      device_id: window.MP_DEVICE_SESSION_ID || '', rc: token, src: cookie('index') || q.get('src') || '', tw_v: q.get('tw_v') || '22.quiz' };
+    ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (q.get(k)) corpo[k] = q.get(k); });
+    fetch(PAY + '/api/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        // Página aberta há horas: renova e segue sozinho (antes pedia outro toque). Preço mudou = mostra antes de cobrar.
+        if (j.recarregar && tentar) {
+          carregarOfertas.p = null;
+          return carregarOfertas(true).then(function () {
+            var n = itensDoPedido();
+            if (n.of.ft && n.of.ft !== p.of.ft && n.total === p.total) return gerarPix(n, q, false);
+            C.gerando = false; render(); $('pg-erro').textContent = 'O valor foi atualizado. Confira o resumo e toque em Finalizar pagamento.';
+          });
+        }
+        C.gerando = false;
+        if (j.ok && j.pago) { C.pedido = { token: j.token, total: p.total }; irPara('pago'); return; }
+        if (!j.ok || !j.pix) {
+          atualizar();
+          if (j.campos) Object.keys(j.campos).forEach(function (k) { var m = $('m-' + k), f = $('c-' + (k === 'telefone' ? 'tel' : k)); if (m) m.textContent = j.campos[k]; if (f) f.classList.add('err'); });
+          $('pg-erro').innerHTML = esc(j.error || 'Não conseguimos gerar o Pix agora.') + (j.campos ? '' : ' <a href="' + esc(fallback()) + '">Pagar em outra página</a>');
+          return;
+        }
+        C.pedido = { token: j.token, total: j.total || p.total }; C.pix = j.pix; guardarPix();
+        if (window.TW && TW.checkoutClick) try { TW.checkoutClick(PAY + '/c/' + p.of.codigo); } catch (e) {}
+        irPara('pix');
+      })
+      .catch(function () {
+        // Falha de rede: tenta mais uma vez sozinho (o servidor devolve o MESMO Pix, nunca cobra duas vezes).
+        if (tentar) { setTimeout(function () { gerarPix(p, q, false); }, 800); return; }
+        semPagar('Sem conexão. Tente de novo ou <a href="' + esc(fallback()) + '">pague em outra página</a>.'); });
+  }
+  /* Pix guardado no aparelho: o celular costuma recarregar a página quando a pessoa volta do app do banco. */
+  var PIX_K = 'recado_pix';
+  function guardarPix() {
+    try { localStorage.setItem(PIX_K, JSON.stringify({ em: Date.now(), r: token, pedido: C.pedido, pix: { qr_code: C.pix.qr_code, qr_base64: C.pix.qr_base64, qr_imagem: C.pix.qr_imagem, expira: C.pix.expira },
+      email: C.email, qtd: C.qtd, criancas: RS.slice(0, C.qtd).map(function (c) { return { nome: c.nome, genero: c.genero }; }) })); } catch (e) {}
+  }
+  function esquecerPix() { try { localStorage.removeItem(PIX_K); } catch (e) {} }
+  function retomarPix() {
+    var s = null; try { s = JSON.parse(localStorage.getItem(PIX_K) || 'null'); } catch (e) {}
+    if (!s || !s.pedido || !s.pix || !/^[a-f0-9]{24}$/.test(s.r || '') || Date.now() - s.em > 864e5) { if (s) esquecerPix(); return; }
+    fetch(PAY + '/api/status/' + s.pedido.token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      var aberto = j.ok && j.status === 'pendente' && s.pix.expira * 1000 > Date.now();
+      if (!j.ok || (j.status !== 'pago' && !aberto)) { if (j.ok && j.status !== 'pendente') esquecerPix(); return; }
+      if (passo !== 0) return;   // já começou outro recado: não atrapalha
+      token = s.r; C.pedido = s.pedido; C.pix = s.pix; C.email = s.email || ''; C.qtd = s.qtd || 1; C.voltou = true;
+      (s.criancas || []).forEach(function (c, i) { var k = crianca(i); k.nome = c.nome || ''; k.genero = c.genero || ''; });
+      irPara(j.status === 'pago' ? 'pago' : 'pix');
+    }).catch(function () {});
+  }
+  function copiarPix() {
+    var t = C.pix && C.pix.qr_code; if (!t) return;
+    var ok = function () { $('seguir').textContent = '✅ Código copiado!'; setTimeout(atualizar, 2200); };
+    function sel() { var r = document.createRange(); r.selectNodeContents($('pix-cod')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} }
+    if (navigator.clipboard) navigator.clipboard.writeText(t).then(ok, sel); else sel();
+  }
+  function esperarPix() {
+    clearInterval(C.polling);
+    var fim = (C.pix.expira || 0) * 1000, n = 0, indo = false;
+    function conferir() {
+      if (indo || TELAS[passo].id !== 'pix') return;
+      indo = true;
+      fetch(PAY + '/api/status/' + C.pedido.token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+        indo = false;
+        if (TELAS[passo].id !== 'pix' || !j.ok) return;
+        if (j.status === 'pago') { clearInterval(C.polling); irPara('pago'); }
+        else if (j.status !== 'pendente' && $('pix-t') && !$('pix-t').dataset.fim) { $('pix-t').dataset.fim = '1'; $('pix-t').textContent = '· este Pix venceu. Atualize a página para gerar outro.'; }
+      }).catch(function () { indo = false; });
+    }
+    C.conferir = conferir;
+    function relogio() { if ($('pix-t') && $('pix-t').dataset.fim) return; var s = Math.max(0, Math.round((fim - Date.now()) / 1000)); if ($('pix-t')) $('pix-t').textContent = fim ? '· ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) : ''; }
+    relogio(); conferir();
+    C.polling = setInterval(function () {
+      if (TELAS[passo].id !== 'pix') { clearInterval(C.polling); return; }
+      relogio();
+      if (++n % 3 === 0) conferir();   // pergunta a cada 3 s
+    }, 1000);
+  }
+  // Voltou do app do banco (ou a internet voltou): confere na hora.
+  function voltou() { if (!document.hidden && C.conferir) C.conferir(); }
+  document.addEventListener('visibilitychange', voltou); addEventListener('pageshow', voltou); addEventListener('online', voltou);
+
+  retomarPix();
+  render();
+})();
+</script>
+<script type="application/json" id="tw-etapas">{"1":"Abriu o quiz","2":"Nome da criança","3":"Cartinha (respiro)","4":"Em nome de quem","5":"Idade","6":"Conquistas","7":"Orgulho (respiro)","8":"Presente: revelar ou surpresa","9":"Qual presente","10":"Combinado","11":"Foto","12":"Certificado (respiro)","13":"Telas (respiro)","14":"Prévia","15":"Escolha do plano","16":"Upgrade","17":"Quantas crianças","18":"Adicionais","19":"Seus dados","20":"Pix gerado","21":"Pago"}</script>
+</body>
+</html>

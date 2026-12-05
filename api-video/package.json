@@ -1,0 +1,17 @@
+{
+  "name": "api-video-papai-noel",
+  "version": "1.0.0",
+  "private": true,
+  "description": "API que grava o vídeo completo do recado do Papai Noel a partir das respostas do quiz.",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "teste": "node scripts/teste.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "puppeteer-core": "^24.43.1"
+  }
+}

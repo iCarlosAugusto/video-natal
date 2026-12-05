@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Gravador do recado</title>
+<!-- Página interna: só o Chrome sem tela do gravador abre. Usa o MESMO player da prévia (player2.js),
+     as mesmas cenas e as mesmas vozes; por isso o vídeo final sai igual ao que o cliente viu. -->
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#000}#palco{width:360px;height:640px;position:relative}</style>
+<script src="{{ORIGEM}}/player2.js?v={{V}}"></script>
+</head>
+<body>
+<div id="palco"></div>
+<script>
+(function () {
+  var ORIGEM = '{{ORIGEM}}', MEDIABUNNY = '{{MEDIABUNNY}}';
+  var q = new URLSearchParams(location.search), JOB = q.get('job'), TOKEN = q.get('t');
+
+  function progresso(x) { try { if (window.__progresso) window.__progresso(Math.round(x * 1000) / 1000); } catch (e) {} }
+
+  /* AudioBuffer (mono, 48 kHz) → WAV 16 bits: o Chrome do Linux não tem codificador AAC; o ffmpeg faz o AAC depois. */
+  function paraWav(buf) {
+    var n = buf.length, sr = buf.sampleRate, d = buf.getChannelData(0);
+    var ab = new ArrayBuffer(44 + n * 2), v = new DataView(ab), o = 0;
+    function s(t) { for (var i = 0; i < t.length; i++) v.setUint8(o++, t.charCodeAt(i)); }
+    function u32(x) { v.setUint32(o, x, true); o += 4; }
+    function u16(x) { v.setUint16(o, x, true); o += 2; }
+    s('RIFF'); u32(36 + n * 2); s('WAVE'); s('fmt '); u32(16); u16(1); u16(1); u32(sr); u32(sr * 2); u16(2); u16(16); s('data'); u32(n * 2);
+    for (var i = 0; i < n; i++) { var x = Math.max(-1, Math.min(1, d[i])); v.setInt16(o, x < 0 ? x * 0x8000 : x * 0x7fff, true); o += 2; }
+    return new Blob([ab], { type: 'audio/wav' });
+  }
+
+  function enviar(tipo, blob) {
+    return fetch('/interno/' + JOB + '/' + tipo, { method: 'POST', headers: { 'x-token': TOKEN, 'Content-Type': 'application/octet-stream' }, body: blob })
+      .then(function (r) { if (!r.ok) throw new Error('falha ao entregar o ' + tipo + ' (' + r.status + ')'); });
+  }
+
+  window.renderizar = function (e) {
+    var player;
+    return fetch(ORIGEM + '/dados.json', { cache: 'no-cache' })
+      .then(function (r) { if (!r.ok) throw new Error('dados.json ' + r.status); return r.json(); })
+      .then(function (dados) {
+        return RecadoNoel2.criar(document.getElementById('palco'), { crianca: e.crianca, dados: dados, previa: false, curto: e.curto || 0 });
+      })
+      .then(function (p) {
+        player = p;
+        return import(ORIGEM + MEDIABUNNY);
+      })
+      // faixa {0 de 1} = vídeo inteiro SEM som (igual ao gravador antigo da VPS); o som vem de somOffline().
+      .then(function (mb) { return player.exportar(mb, function (x) { progresso(x * 0.9); }, { parte: 0, partes: 1, bitrate: 2.2e6 }); })
+      .then(function (video) { progresso(0.92); return enviar('video', video); })
+      .then(function () { return player.somOffline(); })
+      .then(function (som) { progresso(0.96); return enviar('audio', paraWav(som)); })
+      .then(function () {
+        var t = player.trechos ? player.trechos() : null;
+        return { duracao: t ? Math.round(t.fim * 10) / 10 : null, cenas: t ? t.passos.length : null };
+      });
+  };
+  window.__pronto = true;
+})();
+</script>
+</body>
+</html>
