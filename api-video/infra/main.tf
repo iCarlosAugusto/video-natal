@@ -9,7 +9,7 @@ locals {
     fileset(local.raiz, "public/**"),
     fileset(local.raiz, "scripts/**"),
     fileset(local.raiz, "deploy/**"),
-    ["package.json", "package-lock.json", ".env.example", "README.md"],
+    ["package.json", "package-lock.json", ".env.example", "README.md", "catalogo.json"],
   )
   api_key = var.api_key != "" ? var.api_key : random_password.api_key.result
 
@@ -24,7 +24,15 @@ locals {
     var.smtp_usuario != "" ? "SMTP_USUARIO=${var.smtp_usuario}" : "",
     var.smtp_senha != "" ? "SMTP_SENHA=${var.smtp_senha}" : "",
     var.concorrencia > 0 ? "CONCORRENCIA=${var.concorrencia}" : "",
+    # Pix (Efí)
+    "EFI_AMBIENTE=${var.efi_ambiente}",
+    var.efi_client_id != "" ? "EFI_CLIENT_ID=${var.efi_client_id}" : "",
+    var.efi_client_secret != "" ? "EFI_CLIENT_SECRET=${var.efi_client_secret}" : "",
+    var.efi_chave_pix != "" ? "EFI_CHAVE_PIX=${var.efi_chave_pix}" : "",
+    var.efi_certificado != "" ? "EFI_CERTIFICADO=/opt/api-video/arquivos/efi-certificado" : "",
+    "EFI_WEBHOOK_SEGREDO=${random_password.webhook_efi.result}",
   ]))
+  certificado_efi = var.efi_certificado != "" ? filebase64("${path.module}/${var.efi_certificado}") : ""
 }
 
 # ── chave SSH (fica em infra/.chave/, fora do git) ──
@@ -46,6 +54,12 @@ resource "local_sensitive_file" "chave" {
 
 resource "random_password" "api_key" {
   length  = 48
+  special = false
+}
+
+# Parte secreta da URL do webhook da Efí (https://<dominio>/api/efi/webhook/<isto>/pix)
+resource "random_password" "webhook_efi" {
+  length  = 40
   special = false
 }
 
@@ -127,6 +141,7 @@ resource "terraform_data" "deploy" {
     var.dominio,
     var.dominio_front,
     var.dominio_front != "" ? filesha256("${path.module}/${var.front_html}") : "",
+    sha256(local.certificado_efi),
   ]
 
   depends_on = [aws_lightsail_static_ip_attachment.api, aws_lightsail_instance_public_ports.api]
@@ -160,6 +175,12 @@ resource "terraform_data" "deploy" {
   provisioner "file" {
     content     = "${local.env_servidor}\n"
     destination = "/tmp/api-video-pacote/.env.instalar"
+  }
+
+  # certificado da Efí em base64 (o instalar.sh decodifica em /opt/api-video/arquivos, modo 600)
+  provisioner "file" {
+    content     = local.certificado_efi
+    destination = "/tmp/api-video-pacote/efi-certificado.b64"
   }
 
   # página do quiz (cartapapainoel): o instalar.sh copia para /srv/front

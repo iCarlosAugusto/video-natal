@@ -3,6 +3,12 @@
  *   GET  /api/videos/:id      status, progresso e link do MP4
  *   GET  /videos/:id.mp4      o vídeo (aceita Range, para o iPhone conseguir tocar)
  *   GET  /saude               fila e configuração básica
+ * Checkout Pix (Efí), público, chamado pelo quiz através do /_pay do Caddy:
+ *   GET  /api/oferta/:codigo  preço, adicionais e "ft"
+ *   POST /api/pedido          cria a cobrança Pix e devolve o QR Code
+ *   GET  /api/status/:token   pendente | pago | expirado (+ vídeos quando pago)
+ *   POST /api/efi/webhook/:segredo[/pix]   aviso da Efí (só dispara a consulta da cobrança)
+ * Suporte (x-api-key): GET /api/pedidos/:token, POST /api/efi/webhook (cadastra o webhook de novo).
  * Internas (só 127.0.0.1): /render.html e /interno/:id/(video|audio).
  */
 const http = require('http');
@@ -13,6 +19,8 @@ const cfg = require('./config');
 const fila = require('./fila');
 const { validar, validarEmail } = require('./validar');
 const { receberEntrega, arquivoFinal, arquivoCapa, fecharNavegador } = require('./render');
+const pagamentos = require('./pagamentos');
+const efi = require('./efi');
 
 const LIMITE_JSON = 10 * 1024 * 1024;
 const PAGINA_RENDER = fs.readFileSync(path.join(__dirname, '..', 'public', 'render.html'), 'utf8')
@@ -31,6 +39,12 @@ function local(req) {
   // Atrás do Caddy/Apache tudo chega de 127.0.0.1: pedido que passou por proxy (traz X-Forwarded-For) veio de fora.
   const viaProxy = req.headers['x-forwarded-for'] || req.headers.forwarded || req.headers['x-real-ip'];
   return !viaProxy && (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1');
+}
+
+/** IP de quem chamou: atrás do Caddy é o X-Forwarded-For (o Caddy troca o que o cliente mandar pelo IP real). */
+function ipDe(req) {
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim();
+  return xff || req.socket.remoteAddress || '';
 }
 
 function autorizado(req) {
@@ -85,7 +99,47 @@ const servidor = http.createServer(async (req, res) => {
   try {
     if (req.method === 'GET' && p === '/saude') {
       return json(res, 200, { ok: true, fila: fila.resumo(), chrome: !!cfg.CHROME_PATH, origem: cfg.ORIGEM_RECADO,
-        email: require('./email').modo() });
+        email: require('./email').modo(), pagamento: efi.modo(), pedidos: pagamentos.resumo() });
+    }
+
+    /* ── checkout Pix (público) ── */
+    let m = /^\/api\/oferta\/([A-Za-z0-9]{4,12})$/.exec(p);
+    if (req.method === 'GET' && m) {
+      const of = pagamentos.ofertaPublica(m[1]);
+      return of ? json(res, 200, of) : json(res, 404, { ok: false, error: 'Esta oferta não está disponível.' });
+    }
+
+    if (req.method === 'POST' && p === '/api/pedido') {
+      const r = await pagamentos.criarPedido(await lerJson(req), ipDe(req));
+      return json(res, r.status, r.corpo);
+    }
+
+    m = /^\/api\/status\/([a-f0-9]{24})$/.exec(p);
+    if (req.method === 'GET' && m) {
+      const r = await pagamentos.status(m[1]);
+      return json(res, r.status, r.corpo);
+    }
+
+    m = /^\/api\/efi\/webhook\/([A-Za-z0-9_-]{16,128})(\/pix)?$/.exec(p);
+    if (req.method === 'POST' && m) {
+      if (!pagamentos.webhookSegredoOk(m[1])) { req.resume(); return json(res, 404, { ok: false }); }
+      const corpo = await lerJson(req).catch(() => ({}));
+      await pagamentos.webhook(corpo);
+      return json(res, 200, { ok: true });   // a Efí só quer 200 (também no teste de cadastro, que vem sem Pix)
+    }
+
+    /* ── suporte ── */
+    m = /^\/api\/pedidos\/([a-f0-9]{24})$/.exec(p);
+    if (req.method === 'GET' && m) {
+      if (!autorizado(req)) return json(res, 401, { ok: false, erro: 'x-api-key inválida.' });
+      const d = pagamentos.detalhe(m[1]);
+      return d ? json(res, 200, { ok: true, pedido: d }) : json(res, 404, { ok: false, erro: 'Pedido não encontrado.' });
+    }
+
+    if (req.method === 'POST' && p === '/api/efi/webhook') {
+      if (!autorizado(req)) return json(res, 401, { ok: false, erro: 'x-api-key inválida.' });
+      try { const w = await pagamentos.registrarWebhook(); return json(res, 200, { ok: true, webhook: !!w.webhookUrl, criacao: w.criacao }); }
+      catch (e) { return json(res, 502, { ok: false, erro: e.message }); }
     }
 
     if (req.method === 'POST' && p === '/api/videos') {
@@ -98,7 +152,7 @@ const servidor = http.createServer(async (req, res) => {
       return json(res, 202, { ok: true, ...fila.publico(job), status_url: `${cfg.URL_PUBLICA}/api/videos/${job.id}` });
     }
 
-    let m = /^\/api\/videos\/([a-f0-9]{24})$/.exec(p);
+    m = /^\/api\/videos\/([a-f0-9]{24})$/.exec(p);
     if (req.method === 'GET' && m) {
       if (!autorizado(req)) return json(res, 401, { ok: false, erro: 'x-api-key inválida.' });
       const job = fila.obter(m[1]);
@@ -168,6 +222,7 @@ servidor.listen(cfg.PORTA, cfg.HOST, () => {
     : 'E-mail desligado (sem EMAIL_REMETENTE): a prévia de cada e-mail fica em dados/emails/.');
   console.log(fs.existsSync(cfg.CADERNO_PDF) ? `Caderno de colorir: ${cfg.CADERNO_PDF}` : `ATENÇÃO: caderno de colorir não encontrado em ${cfg.CADERNO_PDF} (defina CADERNO_PDF).`);
   fila.iniciar();
+  pagamentos.iniciar();
 });
 
 async function desligar() {

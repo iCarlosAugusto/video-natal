@@ -8,3 +8,11 @@ email_remetente      = "Papai Noel <recado@tukanos.tech>"
 email_responder_para = ""
 smtp_usuario         = ""
 smtp_senha           = ""
+
+# Pix pela Efí: painel da Efí → API → Aplicações (API Pix ligada, escopos de cobrança e webhook).
+# O certificado .p12 fica em infra/.efi/ (fora do git). Homologação usa credenciais e certificado próprios.
+efi_ambiente      = "producao"
+efi_client_id     = ""
+efi_client_secret = ""
+efi_chave_pix     = ""
+efi_certificado   = ".efi/producao.p12"

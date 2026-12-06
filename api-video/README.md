@@ -114,12 +114,57 @@ Mostra o tamanho da fila e se o Chrome foi encontrado.
 
 ## Como ligar no funil
 
-Chame a API **do servidor de pagamento**, quando o Pix for confirmado. Não chame da página de venda:
-a `API_KEY` ficaria exposta e qualquer um poderia gravar vídeos sem pagar.
+Em `cartapapainoel.tukanos.tech` o funil já está ligado pelo **checkout Pix próprio** (próxima seção): o quiz cobra
+pela Efí e, pago, a própria API põe os vídeos na fila. `POST /api/videos` continua para outros sistemas de pagamento.
+Chame sempre do servidor, nunca da página de venda: a `API_KEY` ficaria exposta e qualquer um gravaria vídeos sem pagar.
 
-1. Pix pago → o servidor de pagamento faz `POST /api/videos` com as respostas salvas do recado, o `email` do comprador e um `callback_url`.
-2. A API grava o vídeo e manda o e-mail sozinha.
-3. O callback chega com `video_url` → salve o link no recado (e mande no WhatsApp, se quiser).
+## Pagamento Pix (Efí)
+
+O quiz (`index.html` em `*.tukanos.tech`) chama `/_pay/...` na própria origem; o Caddy repassa para esta API.
+
+```
+quiz ── GET  /api/oferta/GYMAKT ──▶ preço e adicionais de catalogo.json + "ft" assinado (6 h)
+     ── POST /api/pedido ─────────▶ confere preço e dados, cria a cobrança na Efí (PUT /v2/cob) ──▶ QR Code + copia e cola
+     ── GET  /api/status/:token ──▶ a cada 3 s: pendente | pago | expirado
+Efí ─── POST /api/efi/webhook/<segredo>/pix ─▶ "chegou Pix" ──▶ a API CONSULTA a cobrança na Efí (GET /v2/cob)
+                                                                 CONCLUIDA e valor certo ──▶ 1 vídeo na fila por criança
+```
+
+- **Quem diz que pagou é a consulta autenticada na Efí**, nunca o corpo do webhook nem o navegador. Webhook falso,
+  repetido ou com valor menor não libera nada (testado com o `scripts/efi-falso.js`).
+- Sem webhook (ou se ele falhar) a API consulta os pedidos pendentes a cada 30–60 s, então quem pagou e fechou a página
+  recebe o vídeo do mesmo jeito.
+- Pago: o vídeo completo toca na hora na tela do quiz (o mesmo player da prévia, sem o cadeado) e o MP4 de cada criança
+  vai para a fila; quando fica pronto aparece o botão de baixar e o e-mail sai (com o caderno, se comprou).
+- Mesmo pedido de novo (rede caiu, toque duplo) devolve o **mesmo** Pix. Até 8 pedidos novos por IP a cada 10 min.
+- O quiz empurra `quiz_purchase` no `dataLayer` (value, currency, transaction_id) uma vez por pedido: ligue as tags de
+  Purchase do GTM nesse evento (o checkout antigo avisava as compras pelo servidor de pagamento).
+
+**Preços e adicionais:** `catalogo.json` (centavos; relido quando o arquivo muda). Os códigos das ofertas e os ids dos
+adicionais são os que o quiz usa. Adicional com `"ativo": false` some do quiz e não pode ser comprado: carta,
+WhatsApp e história estão assim porque esta API ainda não entrega esses itens.
+
+**Configurar na Efí:**
+1. Painel da Efí → **API** → **Aplicações** → criar aplicação com a **API Pix** ligada e os escopos de cobranças
+   (`cob.write`, `cob.read`) e de webhook (`webhook.write`, `webhook.read`). Anote Client ID e Client Secret de produção.
+2. **API** → **Meus certificados** → criar certificado de **produção** e baixar o `.p12`. Salve em `infra/.efi/producao.p12`
+   (fora do git).
+3. Ter uma **chave Pix** cadastrada na conta Efí.
+4. Em `infra/terraform.tfvars`: `efi_client_id`, `efi_client_secret`, `efi_chave_pix`, `efi_certificado = ".efi/producao.p12"`.
+5. `terraform apply`. Ao iniciar, a API cadastra o webhook na Efí (`https://video.tukanos.tech/api/efi/webhook/<segredo>`,
+   segredo gerado pelo Terraform; sem mTLS, por isso a confirmação é sempre pela consulta). `GET /saude` mostra
+   `"pagamento": "efi:producao"`.
+6. Teste com R$ 0,01 (cobrança avulsa, sem vídeo): `sudo -u recado bash -c 'cd /opt/api-video && node --env-file=.env scripts/pix-teste.js'`.
+
+Se a Efí recusar o `.p12` com erro de PKCS12 (OpenSSL 3), converta para `.pem` e aponte `efi_certificado` para ele:
+`openssl pkcs12 -legacy -in producao.p12 -out producao.pem -nodes -passin pass:`
+
+**Teste local sem Efí:** `npm run efi-falso` (porta 8799) + a API com `EFI_URL=http://127.0.0.1:8799 EFI_CLIENT_ID=teste
+EFI_CLIENT_SECRET=teste EFI_CHAVE_PIX=x EFI_WEBHOOK_SEGREDO=<16+ letras>` + `npm run front` → `http://localhost:5500/?proxy=1`.
+Para "pagar": `curl -X POST http://127.0.0.1:8799/_pagar/<txid>` (o txid está em `dados/pedidos/<token>.json`).
+
+Suporte (`x-api-key`): `GET /api/pedidos/:token` mostra o pedido completo (sem foto); `POST /api/efi/webhook` cadastra
+o webhook de novo.
 
 ## E-mail (Amazon SES)
 

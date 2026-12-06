@@ -1,19 +1,17 @@
 {{FRONT}} {
 	encode gzip
 
-	# As APIs de pagamento e de recado só liberam CORS para *.mundocentral.online. A página (index.html) chama
-	# /_pay e /_recado na própria origem e o Caddy repassa. Só as rotas que a página usa: não é um proxy aberto.
-	# Origin e Referer de tukanos.tech saem do repasse (a API de pagamento recusa origem desconhecida com 403);
-	# o IP do cliente segue em X-Forwarded-For. Para upstream HTTPS o Caddy já manda o Host certo.
+	# A página (index.html) só chama a própria origem; o Caddy repassa só as rotas que ela usa (não é um proxy aberto).
+	# Checkout Pix PRÓPRIO (Efí): oferta, pedido e status na API desta máquina. O IP do cliente segue em X-Forwarded-For
+	# (a API limita pedidos por IP).
 	@pay path /_pay/api/oferta/* /_pay/api/pedido /_pay/api/status/*
 	handle @pay {
 		uri strip_prefix /_pay
-		reverse_proxy https://pay.mundocentral.online {
-			header_up -Origin
-			header_up -Referer
-		}
+		reverse_proxy 127.0.0.1:8787
 	}
 
+	# Recado da prévia: a API de recado.mundocentral.online só libera CORS para *.mundocentral.online.
+	# Origin e Referer de tukanos.tech saem do repasse. Para upstream HTTPS o Caddy já manda o Host certo.
 	@recado path /_recado/api/criar /_recado/api/espera
 	handle @recado {
 		uri strip_prefix /_recado

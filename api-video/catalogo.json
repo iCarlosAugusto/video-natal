@@ -1,0 +1,46 @@
+{
+  "_comentario": "Ofertas do checkout Pix (Efí). Preços em centavos. O quiz (index.html) usa os códigos das ofertas (OF) e os ids dos adicionais. Copiado das ofertas que estavam no ar em pay.mundocentral.online em 05/12/2026. Adicional com \"ativo\": false não aparece nem pode ser comprado: carta, WhatsApp e história ainda não têm entrega neste servidor.",
+  "produto": "Recado do Papai Noel",
+  "ofertas": {
+    "GYMAKT": {
+      "plano": "completo",
+      "preco": 990,
+      "preco_original": 4990,
+      "bumps": [
+        { "id": 41, "codigo": "SKCUZ9", "titulo": "Vídeo para a 2ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 490, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 54, "codigo": "S9FA32", "titulo": "Vídeo para a 3ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 490, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 55, "codigo": "NSGA3B", "titulo": "Caderno de Colorir de Natal", "descricao": "Capa e 12 desenhos de Natal para imprimir e colorir. O PDF chega no seu e-mail junto com o vídeo.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/colorir-v3.jpg" },
+        { "id": 56, "codigo": "WAJJ76", "ativo": false, "titulo": "Carta do Papai Noel para imprimir", "descricao": "Carta do Papai Noel personalizada com o nome, a idade e as coisas boas que a criança fez neste ano, pronta para imprimir.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/carta-v3.jpg" },
+        { "id": 57, "codigo": "UV89JA", "ativo": false, "titulo": "Receber o vídeo no WhatsApp", "descricao": "O link do vídeo chega no WhatsApp informado na compra, pronto para assistir e compartilhar.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/whatsapp-v3.jpg" },
+        { "id": 58, "codigo": "R6N4WD", "ativo": false, "titulo": "Uma História do Polo Norte", "descricao": "Um livrinho ilustrado de 9 páginas em que a criança é quem salva o Natal.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/historia-v3.jpg" }
+      ]
+    },
+    "9TWKVW": {
+      "plano": "basico",
+      "preco": 490,
+      "preco_original": 990,
+      "bumps": [
+        { "id": 42, "codigo": "SKCUZ9", "titulo": "Vídeo para a 2ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 290, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 43, "codigo": "S9FA32", "titulo": "Vídeo para a 3ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 290, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 44, "codigo": "NSGA3B", "titulo": "Caderno de Colorir de Natal", "descricao": "Capa e 12 desenhos de Natal para imprimir e colorir. O PDF chega no seu e-mail junto com o vídeo.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/colorir-v3.jpg" },
+        { "id": 45, "codigo": "WAJJ76", "ativo": false, "titulo": "Carta do Papai Noel para imprimir", "descricao": "Carta do Papai Noel personalizada, pronta para imprimir.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/carta-v3.jpg" },
+        { "id": 46, "codigo": "UV89JA", "ativo": false, "titulo": "Receber o vídeo no WhatsApp", "descricao": "O link do vídeo chega no WhatsApp informado na compra.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/whatsapp-v3.jpg" },
+        { "id": 47, "codigo": "R6N4WD", "ativo": false, "titulo": "Uma História do Polo Norte", "descricao": "Um livrinho ilustrado em que a criança salva o Natal.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/historia-v3.jpg" }
+      ]
+    },
+    "7F229N": {
+      "_comentario": "Upgrade: quem escolheu o Recadinho e aceitou o vídeo completo com desconto.",
+      "plano": "completo",
+      "preco": 790,
+      "preco_original": 4990,
+      "bumps": [
+        { "id": 48, "codigo": "SKCUZ9", "titulo": "Vídeo para a 2ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 490, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 49, "codigo": "S9FA32", "titulo": "Vídeo para a 3ª criança", "descricao": "Mais uma criança no mesmo link, com o nome dela.", "preco": 490, "preco_original": 0, "imagem": "https://mundocentral.online/media/recado/banner/checkout.jpg" },
+        { "id": 50, "codigo": "NSGA3B", "titulo": "Caderno de Colorir de Natal", "descricao": "Capa e 12 desenhos de Natal para imprimir e colorir. O PDF chega no seu e-mail junto com o vídeo.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/colorir-v3.jpg" },
+        { "id": 51, "codigo": "WAJJ76", "ativo": false, "titulo": "Carta do Papai Noel para imprimir", "descricao": "Carta do Papai Noel personalizada, pronta para imprimir.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/carta-v3.jpg" },
+        { "id": 52, "codigo": "UV89JA", "ativo": false, "titulo": "Receber o vídeo no WhatsApp", "descricao": "O link do vídeo chega no WhatsApp informado na compra.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/whatsapp-v3.jpg" },
+        { "id": 53, "codigo": "R6N4WD", "ativo": false, "titulo": "Uma História do Polo Norte", "descricao": "Um livrinho ilustrado em que a criança salva o Natal.", "preco": 299, "preco_original": 1490, "imagem": "https://recado.mundocentral.online/media/recado/bumps/historia-v3.jpg" }
+      ]
+    }
+  }
+}

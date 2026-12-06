@@ -82,6 +82,41 @@ variable "smtp_senha" {
   sensitive = true
 }
 
+# Pagamento Pix pela Efí. Sem client id/secret, chave e certificado o checkout responde "pagamento em manutenção".
+variable "efi_ambiente" {
+  description = "producao ou homologacao (credenciais e certificado são diferentes em cada um)."
+  type        = string
+  default     = "producao"
+  validation {
+    condition     = contains(["producao", "homologacao"], var.efi_ambiente)
+    error_message = "Use producao ou homologacao."
+  }
+}
+
+variable "efi_client_id" {
+  type      = string
+  default   = ""
+  sensitive = true
+}
+
+variable "efi_client_secret" {
+  type      = string
+  default   = ""
+  sensitive = true
+}
+
+variable "efi_chave_pix" {
+  description = "Chave Pix da conta Efí que recebe (e-mail, CPF/CNPJ, celular ou aleatória)."
+  type        = string
+  default     = ""
+}
+
+variable "efi_certificado" {
+  description = "Caminho (a partir de infra/) do certificado .p12 baixado no painel da Efí. Ex.: .efi/producao.p12"
+  type        = string
+  default     = ""
+}
+
 variable "snapshots_automaticos" {
   description = "Snapshot diário da instância (guarda os pedidos e vídeos)."
   type        = bool

@@ -214,6 +214,10 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
 @keyframes pisca{50%{opacity:.25}}
 .pix ol{text-align:left;max-width:340px;margin:12px auto 0;padding-left:20px;color:#4b463d;font-size:14.5px}.pix ol li{margin:4px 0}
 .pago{text-align:center}.pago .grande{font-size:64px;line-height:1;display:block;animation:pop .6s both}
+.pago .palco{margin-top:12px}
+.quem{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0 0}.quem button{border:2px solid #e6dfd2;background:#fff;border-radius:999px;padding:8px 14px;font:800 14px system-ui;color:#16202e;cursor:pointer}.quem button.on{border-color:#d62839;color:#d62839}
+.mp4{max-width:380px;margin:14px auto 0}.mp4 p{margin:8px 0;color:#4b463d;font-size:14.5px}.mp4 .mp4-b{display:block;margin:8px 0;padding:12px 14px;border-radius:14px;background:#fff;border:2px solid #e6dfd2;color:#16202e;font-weight:800;text-decoration:none}
+.mp4-v{width:100%;max-width:380px;border-radius:18px;background:#0b1830;margin-top:12px}
 @media (prefers-reduced-motion:reduce){.tela .op,.tela .chip,.tela .pr,.tela .plano,.tela .extra,.tela .qtd,.noel,.btn.pula{animation:none!important}}
 </style>
 
@@ -320,19 +324,23 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
   var P_URL = 'https://recado.mundocentral.online/media/recado/presentes/';
   var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
   /* ── checkout dentro do quiz (MuskPay, 27/11/2026): o preço que vale é sempre o do servidor ── */
-  /* As APIs de pagamento e de recado só liberam CORS para *.mundocentral.online. Em *.tukanos.tech a página chama o próprio
-     domínio e o servidor do front (Caddy, api-video/deploy/Caddyfile) repassa /_pay e /_recado para elas. */
-  var PELO_PROXY = /(^|\.)tukanos\.tech$/.test(location.hostname);
+  /* Em *.tukanos.tech (ou com ?proxy=1, para testar local com api-video/scripts/front-local.js) a página só chama o próprio
+     domínio e o servidor do front (Caddy, api-video/deploy/Caddyfile.front) repassa:
+       /_pay    → checkout Pix PRÓPRIO (api-video + Efí): oferta, pedido, status. Pago = vídeo completo nesta tela + MP4 no e-mail.
+       /_recado → recado.mundocentral.online (grava o recado da prévia; a API de lá só libera CORS para *.mundocentral.online).
+     Em *.mundocentral.online continua o checkout antigo (pay.mundocentral.online) e o vídeo abre em recado.mundocentral.online. */
+  var PELO_PROXY = /(^|\.)tukanos\.tech$/.test(location.hostname) || /[?&]proxy=1\b/.test(location.search);
+  var PROPRIO = PELO_PROXY;
   var PAY = PELO_PROXY ? '/_pay' : 'https://pay.mundocentral.online';
   var RECADO_API = PELO_PROXY ? '/_recado/api' : 'https://recado.mundocentral.online/api';
-  var OF ={ curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
+  var OF = { curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
   var KIDS = { SKCUZ9: 2, S9FA32: 3 };
   var ICONE = { NSGA3B: '🖍️', WAJJ76: '🎁', UV89JA: '💬', R6N4WD: '🎬' };   // adicionais sem foto própria   // produtos "2ª/3ª criança" (adicionais de quantidade)
   var OFD = {};   // dados públicos das 3 ofertas (preço, adicionais, token do formulário)
   var C = { plano: 'completo', upgrade: false, qtd: 1, extras: [], nome: '', email: '', tel: '', cpf: '', pedido: null, pix: null, polling: null };
   /* MOCK de preços para teste local (file://, localhost ou ?mock=1): a API de pagamento só libera CORS para *.mundocentral.online.
      Em produção nada disto roda. Valores em centavos, no mesmo formato de /api/oferta/:codigo. */
-  var MOCK = location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || /[?&]mock=1\b/.test(location.search);
+  var MOCK = /[?&]mock=1\b/.test(location.search) || (!PELO_PROXY && (location.protocol === 'file:' || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)));
   function mockOferta(k) {
     var extras = [
       { id: 9001, codigo: 'SKCUZ9', titulo: 'Vídeo da 2ª criança', preco: 1490, preco_original: 2990 },
@@ -627,10 +635,13 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
         (C.voltou ? '<button class="link-nao" id="pix-novo">Fazer outro vídeo</button>' : '') + '</div>';
     }, ligar: function () { if ($('pix-novo')) $('pix-novo').onclick = function () { esquecerPix(); location.reload(); }; esperarPix(); }, botao: function () { return '📋 Copiar código Pix'; }, acao: copiarPix, verde: true },
     { id: 'pago', html: function () {
+      if (PROPRIO) return htmlPagoProprio();
       return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1><p class="sub">O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado. Mandamos o link para ' + esc(C.email) + ' também.</p>' +
         (C.qtd > 1 ? '<p class="sub">Os vídeos ' + nomesDaCompra() + ' estão no mesmo link: é só tocar no nome no alto do vídeo.</p>' : '') +
         noelVid('s9-tchau', true) + '</div>';
-    }, ligar: function () { esquecerPix(); som('festa'); }, botao: function () { return '▶ Assistir ao vídeo agora'; }, acao: function () { location.href = 'https://recado.mundocentral.online/?r=' + token; }, verde: true },
+    }, ligar: function () { esquecerPix(); som('festa'); if (PROPRIO) ligarPagoProprio(); },
+      botao: function () { return PROPRIO ? botaoPagoProprio() : '▶ Assistir ao vídeo agora'; },
+      acao: function () { if (PROPRIO) acaoPagoProprio(); else location.href = 'https://recado.mundocentral.online/?r=' + token; }, verde: true },
   ];
   var TOTAL = 8;
   // Nº da etapa no MuskPage (eventos.etapa). 1 = visita (automático). Crianças a mais: +100 / +200. Os nomes ficam no
@@ -808,6 +819,8 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
   /* ── Pix dentro do quiz ── */
   function cookie(n) { var m = document.cookie.match(new RegExp('(?:^|; )' + n + '=([^;]*)')); return m ? decodeURIComponent(m[1]) : ''; }
   function fallback() { try { var u = new URL(PAY + '/c/' + (ofAtual().codigo || OF.completo)); u.search = location.search; if (/^[a-f0-9]{24}$/.test(token)) u.searchParams.set('rc', token); return u.toString(); } catch (e) { return PAY + '/c/' + OF.completo; } }
+  // checkout próprio (Efí): não existe "outra página" de pagamento
+  function outraPagina() { return PROPRIO ? '' : ' ou <a href="' + esc(fallback()) + '">pague em outra página</a>'; }
   function irPara(id) { passo = TELAS.map(function (x) { return x.id; }).indexOf(id); render(); }
   function recadoOk() { return /^[a-f0-9]{24}$/.test(token); }
   function semPagar(html) { C.gerando = false; atualizar(); $('pg-erro').innerHTML = html; $('pg-erro').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -828,13 +841,14 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
     Promise.all([p.of.ft ? 0 : carregarOfertas(), recadoOk() ? 0 : criarRecado()]).then(function () {
       p = itensDoPedido();
       if (!recadoOk()) { semPagar('Não conseguimos salvar as respostas agora e nada foi cobrado. Espere um minutinho e toque em Finalizar de novo. Suas respostas continuam aqui.'); return; }
-      if (!p.of.ft) { semPagar('Não consegui preparar o pagamento. Tente de novo ou <a href="' + esc(fallback()) + '">pague em outra página</a>.'); return; }
+      if (!p.of.ft) { semPagar('Não consegui preparar o pagamento. Tente de novo' + outraPagina() + '.'); return; }
       ic(); enviarPedido(p, q);
     });
   }
   function enviarPedido(p, q) {
     var extras = RS.slice(1, C.qtd).map(dadosCrianca);
-    var antes = extras.length ? fetch(RECADO_API + '/espera', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: token, criancas: extras }) })
+    // checkout próprio: as crianças vão junto no pedido (gerarPix); o servidor de recado não precisa delas
+    var antes = extras.length && !PROPRIO ? fetch(RECADO_API + '/espera', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: token, criancas: extras }) })
       .then(function (r) { return r.json(); }) : Promise.resolve({ ok: true });
     antes.then(function (e) {
       if (!e.ok) { semPagar(esc(e.error || 'Não conseguimos salvar os dados das outras crianças. Tente de novo.')); throw 0; }
@@ -844,6 +858,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
     var corpo = { oferta: p.of.codigo, ft: p.of.ft, metodo: 'pix', bumps: p.ids, nome: C.nome, email: C.email, telefone: C.tel, cpf: C.cpf, site: $('site').value,
       device_id: window.MP_DEVICE_SESSION_ID || '', rc: token, src: cookie('index') || q.get('src') || '', tw_v: q.get('tw_v') || '22.quiz' };
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'fbclid'].forEach(function (k) { if (q.get(k)) corpo[k] = q.get(k); });
+    if (PROPRIO) corpo.criancas = RS.slice(0, C.qtd).map(dadosCrianca);   // o vídeo é gravado com estas respostas depois do Pix
     fetch(PAY + '/api/pedido', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) })
       .then(function (r) { return r.json(); })
       .then(function (j) {
@@ -861,7 +876,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
         if (!j.ok || !j.pix) {
           atualizar();
           if (j.campos) Object.keys(j.campos).forEach(function (k) { var m = $('m-' + k), f = $('c-' + (k === 'telefone' ? 'tel' : k)); if (m) m.textContent = j.campos[k]; if (f) f.classList.add('err'); });
-          $('pg-erro').innerHTML = esc(j.error || 'Não conseguimos gerar o Pix agora.') + (j.campos ? '' : ' <a href="' + esc(fallback()) + '">Pagar em outra página</a>');
+          $('pg-erro').innerHTML = esc(j.error || 'Não conseguimos gerar o Pix agora.') + (j.campos || PROPRIO ? '' : ' <a href="' + esc(fallback()) + '">Pagar em outra página</a>');
           return;
         }
         C.pedido = { token: j.token, total: j.total || p.total }; C.pix = j.pix; guardarPix();
@@ -871,7 +886,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
       .catch(function () {
         // Falha de rede: tenta mais uma vez sozinho (o servidor devolve o MESMO Pix, nunca cobra duas vezes).
         if (tentar) { setTimeout(function () { gerarPix(p, q, false); }, 800); return; }
-        semPagar('Sem conexão. Tente de novo ou <a href="' + esc(fallback()) + '">pague em outra página</a>.'); });
+        semPagar('Sem conexão. Tente de novo' + outraPagina() + '.'); });
   }
   /* Pix guardado no aparelho: o celular costuma recarregar a página quando a pessoa volta do app do banco. */
   var PIX_K = 'recado_pix';
@@ -919,6 +934,87 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
       relogio();
       if (++n % 3 === 0) conferir();   // pergunta a cada 3 s
     }, 1000);
+  }
+  /* ── pago no checkout próprio (Efí) ──
+     Com as respostas ainda na memória, o vídeo completo toca aqui mesmo (o player da prévia, sem o cadeado). Se a página
+     recarregou (só nome e gênero ficaram guardados), mostra o MP4 assim que o servidor terminar de gravar. Em paralelo o
+     servidor grava o MP4 de cada criança e manda por e-mail; aqui aparece o botão de baixar quando cada um fica pronto. */
+  var PG = { videos: null, caderno: '', timer: null, atual: 0 };
+  function deDa(g) { return g === 'f' ? 'da ' : 'do '; }
+  function htmlPagoProprio() {
+    var aqui = !C.voltou && !!dados && !!window.RecadoNoel2, varios = C.qtd > 1;
+    return '<div class="pago"><span class="grande">🎉</span><h1>Pagamento aprovado!</h1>' +
+      '<p class="sub">' + (aqui ? (varios ? 'Os vídeos ' + nomesDaCompra() + ' estão liberados.' : 'O vídeo d' + o() + ' ' + nomeTxt() + ' está liberado.') + ' Toque no ▶ para assistir.'
+        : 'Estamos preparando ' + (varios ? 'os vídeos ' + nomesDaCompra() : 'o vídeo d' + o() + ' ' + nomeTxt()) + '. Leva poucos minutos.') + '</p>' +
+      (aqui ? '<div class="palco" id="palco"></div>' + (varios ? '<div class="quem">' + RS.slice(0, C.qtd).map(function (c, i) {
+        return '<button data-k="' + i + '"' + (i ? '' : ' class="on"') + '>▶ ' + esc(primeiroNome(c)) + '</button>'; }).join('') + '</div>' : '')
+        : '<div id="pg-video">' + noelVid('s9-tchau', true) + '</div>') +
+      '<div class="mp4" id="mp4"><p>📩 ' + (varios ? 'Os vídeos chegam' : 'O vídeo chega') + ' em MP4 no e-mail <b>' + esc(C.email) + '</b>, para baixar e compartilhar.</p></div></div>';
+  }
+  function ligarPagoProprio() {
+    compraFeita();
+    if ($('palco')) {
+      medirPalco(); tocarCompleto(0);
+      document.querySelectorAll('[data-k]').forEach(function (b) { b.onclick = function () {
+        document.querySelectorAll('[data-k]').forEach(function (x) { x.classList.toggle('on', x === b); }); tocarCompleto(+b.dataset.k); }; });
+    }
+    acompanharVideos();
+  }
+  function tocarCompleto(i) {
+    PG.atual = i;
+    if (player) try { player.parar(); } catch (e) {}
+    var pal = $('palco'); if (!pal) return;
+    pal.innerHTML = '<button class="play" id="play" hidden aria-label="Assistir ao vídeo">▶</button>';
+    RecadoNoel2.criar(pal, { crianca: dadosCrianca(RS[i]), dados: dados, previa: false, curto: C.plano === 'curto' && !C.upgrade ? 2 : 0,
+      aoFim: function () { if ($('play')) $('play').hidden = false; } }).then(function (p) {
+      if (PG.atual !== i || !$('palco')) { try { p.parar(); } catch (e) {} return; }
+      player = p; var pl = $('play'); pl.hidden = false;
+      pl.onclick = function (e) { e.stopPropagation(); pl.hidden = true; p.tocar(); };
+      pal.onclick = function () { if (!pl.hidden) pl.click(); };
+    }).catch(function () { var q = document.querySelector('.quem'); if (q) q.remove(); pal.outerHTML = '<div id="pg-video">' + noelVid('s9-tchau', true) + '</div>'; atualizar(); });
+  }
+  function acompanharVideos() {
+    clearTimeout(PG.timer);
+    if (MOCK || TELAS[passo].id !== 'pago' || !C.pedido || !C.pedido.token) return;
+    fetch(PAY + '/api/status/' + C.pedido.token, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.ok) return;
+      if (j.videos) { PG.videos = j.videos; PG.caderno = j.caderno_url || ''; mostrarMp4(); }
+      if (!j.videos || j.videos.some(function (v) { return v.status === 'na_fila' || v.status === 'gerando'; })) PG.timer = setTimeout(acompanharVideos, 5000);
+    }).catch(function () { PG.timer = setTimeout(acompanharVideos, 8000); });
+  }
+  function mp4Pronto() { return (PG.videos || []).filter(function (v) { return v.status === 'pronto'; })[0]; }
+  function mostrarMp4() {
+    var el = $('mp4'); if (!el) return;
+    var h = PG.videos.map(function (v) {
+      var n = deDa(v.genero) + esc(v.nome.split(' ')[0]);
+      if (v.status === 'pronto') return '<a class="mp4-b" href="' + esc(v.video_url) + '?baixar=1">⬇️ Baixar o vídeo ' + n + ' (MP4)</a>';
+      if (v.status === 'erro') return '<p>⚠️ Tivemos um problema ao gravar o MP4 ' + n + '. Fale com a gente que mandamos.</p>';
+      return '<p>⏳ Preparando o MP4 ' + n + ' para baixar' + (v.status === 'gerando' ? '… ' + v.progresso + '%' : '…') + '</p>';
+    }).join('');
+    if (PG.caderno) h += '<a class="mp4-b" href="' + esc(PG.caderno) + '">🖍️ Baixar o caderno de colorir (PDF)</a>';
+    el.innerHTML = h + '<p>📩 Também mandamos para <b>' + esc(C.email) + '</b>.</p>';
+    // voltou depois (sem o player aqui): o primeiro MP4 pronto toca no lugar do Papai Noel
+    var pv = $('pg-video'), pr = mp4Pronto();
+    if (pv && pr && !pv.dataset.ok) {
+      pv.dataset.ok = '1';
+      pv.innerHTML = '<video class="mp4-v" src="' + esc(pr.video_url) + '" poster="' + esc(pr.video_url.replace(/\.mp4$/, '.jpg')) + '" controls playsinline preload="metadata"></video>';
+      var sb = document.querySelector('.pago .sub'); if (sb) sb.textContent = (PG.videos.length > 1 ? 'Os vídeos estão ficando prontos.' : 'O vídeo ' + deDa(pr.genero) + pr.nome.split(' ')[0] + ' está pronto.') + ' Toque no ▶ para assistir.';
+    }
+    atualizar();
+  }
+  function botaoPagoProprio() { return $('palco') ? '▶ Assistir ao vídeo agora' : mp4Pronto() ? '⬇️ Baixar o vídeo' : '⏳ Preparando o vídeo…'; }
+  function acaoPagoProprio() {
+    var pl = $('play'), pr = mp4Pronto();
+    if (pl) { $('palco').scrollIntoView({ behavior: 'smooth', block: 'center' }); if (!pl.hidden) pl.click(); return; }
+    if (pr) { location.href = pr.video_url + '?baixar=1'; return; }
+    var d = $('dica'); d.textContent = 'O vídeo está sendo gravado. Esta tela avisa quando ficar pronto 🎅'; d.hidden = false;
+  }
+  /* Compra para o GTM (o checkout antigo avisava pelo servidor de pagamento): uma vez por pedido. No GTM, ligue as tags de
+     Purchase a um acionador de evento personalizado "quiz_purchase" (value, currency, transaction_id). */
+  function compraFeita() {
+    var t = C.pedido && C.pedido.token; if (!t || MOCK) return;
+    try { if (localStorage.getItem('recado_compra') === t) return; localStorage.setItem('recado_compra', t); } catch (e) {}
+    (window.dataLayer = window.dataLayer || []).push({ event: 'quiz_purchase', transaction_id: t, value: (C.pedido.total || 0) / 100, currency: 'BRL', mp_oferta: 'recado-papai-noel' });
   }
   // Voltou do app do banco (ou a internet voltou): confere na hora.
   function voltou() { if (!document.hidden && C.conferir) C.conferir(); }

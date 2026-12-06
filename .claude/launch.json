@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "front-local",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["api-video/scripts/front-local.js"],
+      "port": 5500
+    }
+  ]
+}

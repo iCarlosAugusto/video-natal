@@ -9,3 +9,7 @@ plano.tfplan
 apply.log
 apply2.log
 apply3.log
+.efi/
+*.p12
+*.pem
+apply4.log

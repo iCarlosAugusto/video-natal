@@ -49,7 +49,7 @@ fi
 echo "==> Usuário e arquivos em $DESTINO"
 id "$USUARIO" >/dev/null 2>&1 || useradd --system --create-home --shell /usr/sbin/nologin "$USUARIO"
 mkdir -p "$DESTINO"
-rsync -a --delete --exclude node_modules --exclude dados --exclude .env --exclude .env.instalar --exclude front "$ORIGEM"/ "$DESTINO"/
+rsync -a --delete --exclude node_modules --exclude dados --exclude .env --exclude .env.instalar --exclude front --exclude arquivos --exclude efi-certificado.b64 "$ORIGEM"/ "$DESTINO"/
 mkdir -p "$DESTINO/dados"
 cd "$DESTINO"
 if [[ -f caderno-colorir.pdf ]]; then mkdir -p arquivos && mv -f caderno-colorir.pdf arquivos/; fi
@@ -76,11 +76,18 @@ if [[ -f "$ORIGEM/.env.instalar" ]]; then
   rm -f "$ORIGEM/.env.instalar"
   NOVO_ENV=""
 fi
+# Certificado da Efí (o Terraform manda em base64): fica só aqui, legível só pelo serviço
+if [[ -s "$ORIGEM/efi-certificado.b64" ]]; then
+  mkdir -p "$DESTINO/arquivos"
+  base64 -d "$ORIGEM/efi-certificado.b64" > "$DESTINO/arquivos/efi-certificado"
+fi
+rm -f "$ORIGEM/efi-certificado.b64"
 if [[ -f "$DESTINO/arquivos/caderno-colorir.pdf" ]] && ! grep -q '^CADERNO_PDF=' .env; then
   echo "CADERNO_PDF=$DESTINO/arquivos/caderno-colorir.pdf" >> .env
 fi
 chown -R "$USUARIO":"$USUARIO" "$DESTINO"
 chmod 600 "$DESTINO/.env"
+[[ -f "$DESTINO/arquivos/efi-certificado" ]] && chmod 600 "$DESTINO/arquivos/efi-certificado"
 
 echo "==> Serviço systemd"
 install -m 644 "$DESTINO/deploy/api-video.service" /etc/systemd/system/api-video.service

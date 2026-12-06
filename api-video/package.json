@@ -6,7 +6,10 @@
   "main": "src/server.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env src/server.js",
-    "teste": "node --env-file-if-exists=.env scripts/teste.js"
+    "teste": "node --env-file-if-exists=.env scripts/teste.js",
+    "efi-falso": "node scripts/efi-falso.js",
+    "front": "node scripts/front-local.js",
+    "pix-teste": "node --env-file-if-exists=.env scripts/pix-teste.js"
   },
   "engines": {
     "node": ">=22.9"

@@ -50,4 +50,19 @@ module.exports = {
 
   // Caderno de colorir (adicional NSGA3B / "colorir"): vai anexado ao e-mail de quem comprou.
   CADERNO_PDF: path.resolve(process.env.CADERNO_PDF || path.join(__dirname, '..', '..', 'caderno-colorir.pdf')),
+
+  // Pagamento Pix pela Efí (API Pix com certificado). Sem as 4 primeiras o checkout responde "pagamento indisponível".
+  EFI_CLIENT_ID: process.env.EFI_CLIENT_ID || '',
+  EFI_CLIENT_SECRET: process.env.EFI_CLIENT_SECRET || '',
+  EFI_CERTIFICADO: process.env.EFI_CERTIFICADO || '',          // caminho do .p12 (ou .pem com chave) baixado no painel da Efí
+  EFI_CERT_SENHA: process.env.EFI_CERT_SENHA || '',            // o .p12 da Efí normalmente vem sem senha
+  EFI_CHAVE_PIX: process.env.EFI_CHAVE_PIX || '',              // chave Pix da conta Efí que recebe
+  EFI_AMBIENTE: process.env.EFI_AMBIENTE === 'homologacao' ? 'homologacao' : 'producao',
+  EFI_URL: (process.env.EFI_URL || '').replace(/\/+$/, ''),    // só para teste (servidor falso); vazio = endereço oficial
+  // Parte secreta da URL do webhook (a Efí chama https://<URL_PUBLICA>/api/efi/webhook/<segredo>/pix).
+  EFI_WEBHOOK_SEGREDO: process.env.EFI_WEBHOOK_SEGREDO || '',
+  PIX_EXPIRA_MIN: Number(process.env.PIX_EXPIRA_MIN) || 30,
+  // Assina o "ft" das ofertas (o quiz devolve no pedido). Vazio = deriva da API_KEY.
+  PAGAMENTO_SEGREDO: process.env.PAGAMENTO_SEGREDO || '',
+  CATALOGO: path.resolve(process.env.CATALOGO || path.join(__dirname, '..', 'catalogo.json')),
 };
