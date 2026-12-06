@@ -1,0 +1,9 @@
+{{DOMINIO}} {
+	encode gzip
+
+	# rotas internas do gravador: nunca pela internet
+	@interno path /render.html /interno/*
+	respond @interno 404
+
+	reverse_proxy 127.0.0.1:8787
+}

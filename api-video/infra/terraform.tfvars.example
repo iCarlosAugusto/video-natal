@@ -1,0 +1,10 @@
+# Copie para terraform.tfvars (fica fora do git) e preencha.
+
+# regiao   = "sa-east-1"
+# bundle_id = "medium_3_1"   # 2 vCPU / 4 GB; "large_3_1" (8 GB) para o pico de Natal
+dominio = "video.tukanos.tech"
+
+email_remetente      = "Papai Noel <recado@tukanos.tech>"
+email_responder_para = ""
+smtp_usuario         = ""
+smtp_senha           = ""

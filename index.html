@@ -320,8 +320,12 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
   var P_URL = 'https://recado.mundocentral.online/media/recado/presentes/';
   var DECO = 'https://recado.mundocentral.online/media/recado/deco/';
   /* ── checkout dentro do quiz (MuskPay, 27/11/2026): o preço que vale é sempre o do servidor ── */
-  var PAY = 'https://pay.mundocentral.online';
-  var OF = { curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
+  /* As APIs de pagamento e de recado só liberam CORS para *.mundocentral.online. Em *.tukanos.tech a página chama o próprio
+     domínio e o servidor do front (Caddy, api-video/deploy/Caddyfile) repassa /_pay e /_recado para elas. */
+  var PELO_PROXY = /(^|\.)tukanos\.tech$/.test(location.hostname);
+  var PAY = PELO_PROXY ? '/_pay' : 'https://pay.mundocentral.online';
+  var RECADO_API = PELO_PROXY ? '/_recado/api' : 'https://recado.mundocentral.online/api';
+  var OF ={ curto: '9TWKVW', completo: 'GYMAKT', upgrade: '7F229N' };
   var KIDS = { SKCUZ9: 2, S9FA32: 3 };
   var ICONE = { NSGA3B: '🖍️', WAJJ76: '🎁', UV89JA: '💬', R6N4WD: '🎬' };   // adicionais sem foto própria   // produtos "2ª/3ª criança" (adicionais de quantidade)
   var OFD = {};   // dados públicos das 3 ofertas (preço, adicionais, token do formulário)
@@ -351,8 +355,8 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
     var QR = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#fff"/><rect x="10" y="10" width="180" height="180" fill="none" stroke="#16202e" stroke-width="6" stroke-dasharray="14 8"/><text x="100" y="95" text-anchor="middle" font-family="system-ui" font-size="26" font-weight="800" fill="#d62839">PIX</text><text x="100" y="128" text-anchor="middle" font-family="system-ui" font-size="20" font-weight="700" fill="#16202e">TESTE</text></svg>');
     window.fetch = function (url, op) {
       var u = String(url && url.url || url), m = (op && op.method || 'GET').toUpperCase();
-      if (/recado\.mundocentral\.online\/api\/criar/.test(u)) return resp({ ok: true, r: hex(24) });
-      if (/recado\.mundocentral\.online\/api\/espera/.test(u)) return resp({ ok: true });
+      if (u.indexOf(RECADO_API + '/criar') === 0) return resp({ ok: true, r: hex(24) });
+      if (u.indexOf(RECADO_API + '/espera') === 0) return resp({ ok: true });
       if (u.indexOf(PAY + '/api/pedido') === 0 && m === 'POST') {
         var b = {}; try { b = JSON.parse(op.body); } catch (e) {}
         console.info('[MOCK] pedido de teste', b);
@@ -764,7 +768,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
   function criarRecado() {
     token = '';   // o recado antigo (de outra visita) nunca pode ser o que esta compra paga
     var c = dadosCrianca(RS[0]); delete c.foto;
-    return fetch('https://recado.mundocentral.online/api/criar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+    return fetch(RECADO_API + '/criar', { method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ crianca: c, foto: RS[0].foto, site: $('site').value, versao: 2 }) }).then(function (r) { return r.json(); })
       .then(function (j) { if (j.ok) { token = j.r; try { localStorage.setItem('recado_r', token); } catch (e) {} } return j; })
       .catch(function () { return { ok: false }; });
@@ -830,7 +834,7 @@ h1{font:800 clamp(26px,6.4vw,34px)/1.15 "Plus Jakarta Sans",system-ui;text-align
   }
   function enviarPedido(p, q) {
     var extras = RS.slice(1, C.qtd).map(dadosCrianca);
-    var antes = extras.length ? fetch('https://recado.mundocentral.online/api/espera', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: token, criancas: extras }) })
+    var antes = extras.length ? fetch(RECADO_API + '/espera', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ r: token, criancas: extras }) })
       .then(function (r) { return r.json(); }) : Promise.resolve({ ok: true });
     antes.then(function (e) {
       if (!e.ok) { semPagar(esc(e.error || 'Não conseguimos salvar os dados das outras crianças. Tente de novo.')); throw 0; }

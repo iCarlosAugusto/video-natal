@@ -11,8 +11,8 @@ const path = require('path');
 const crypto = require('crypto');
 const cfg = require('./config');
 const fila = require('./fila');
-const { validar } = require('./validar');
-const { receberEntrega, arquivoFinal, fecharNavegador } = require('./render');
+const { validar, validarEmail } = require('./validar');
+const { receberEntrega, arquivoFinal, arquivoCapa, fecharNavegador } = require('./render');
 
 const LIMITE_JSON = 10 * 1024 * 1024;
 const PAGINA_RENDER = fs.readFileSync(path.join(__dirname, '..', 'public', 'render.html'), 'utf8')
@@ -28,7 +28,9 @@ function json(res, status, obj) {
 
 function local(req) {
   const ip = req.socket.remoteAddress || '';
-  return ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1';
+  // Atrás do Caddy/Apache tudo chega de 127.0.0.1: pedido que passou por proxy (traz X-Forwarded-For) veio de fora.
+  const viaProxy = req.headers['x-forwarded-for'] || req.headers.forwarded || req.headers['x-real-ip'];
+  return !viaProxy && (ip === '127.0.0.1' || ip === '::1' || ip === '::ffff:127.0.0.1');
 }
 
 function autorizado(req) {
@@ -59,8 +61,9 @@ function enviarVideo(req, res, id) {
   const arq = arquivoFinal(id);
   let st; try { st = fs.statSync(arq); } catch (e) { return json(res, 404, { ok: false, erro: 'Arquivo não existe mais.' }); }
   const nome = 'recado-papai-noel-' + job.entrada.crianca.nome.split(' ')[0].normalize('NFD').replace(/[^\w]/g, '').toLowerCase() + '.mp4';
+  const baixar = new URL(req.url, 'http://x').searchParams.has('baixar');   // link "Baixar" do e-mail
   const base = { 'Content-Type': 'video/mp4', 'Accept-Ranges': 'bytes', 'Cache-Control': 'private, max-age=86400',
-    'Content-Disposition': `inline; filename="${nome}"` };
+    'Content-Disposition': `${baixar ? 'attachment' : 'inline'}; filename="${nome}"` };
   const m = /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
   if (m && (m[1] || m[2])) {
     let ini = m[1] ? Number(m[1]) : st.size - Number(m[2]);
@@ -81,7 +84,8 @@ const servidor = http.createServer(async (req, res) => {
   const p = url.pathname;
   try {
     if (req.method === 'GET' && p === '/saude') {
-      return json(res, 200, { ok: true, fila: fila.resumo(), chrome: !!cfg.CHROME_PATH, origem: cfg.ORIGEM_RECADO });
+      return json(res, 200, { ok: true, fila: fila.resumo(), chrome: !!cfg.CHROME_PATH, origem: cfg.ORIGEM_RECADO,
+        email: require('./email').modo() });
     }
 
     if (req.method === 'POST' && p === '/api/videos') {
@@ -101,8 +105,41 @@ const servidor = http.createServer(async (req, res) => {
       return job ? json(res, 200, { ok: true, ...fila.publico(job) }) : json(res, 404, { ok: false, erro: 'Pedido não encontrado.' });
     }
 
+    m = /^\/api\/videos\/([a-f0-9]{24})\/email$/.exec(p);
+    if (req.method === 'POST' && m) {   // reenviar o e-mail (corpo opcional: {"email": "outro@endereco"})
+      if (!autorizado(req)) return json(res, 401, { ok: false, erro: 'x-api-key inválida.' });
+      const job = fila.obter(m[1]);
+      if (!job) return json(res, 404, { ok: false, erro: 'Pedido não encontrado.' });
+      if (job.status !== 'pronto') return json(res, 409, { ok: false, erro: 'O vídeo ainda não está pronto.' });
+      const corpo = await lerJson(req);
+      const para = validarEmail(corpo.email);
+      if (para === false) return json(res, 422, { ok: false, erro: 'E-mail inválido.' });
+      if (!para && !job.entrada.email) return json(res, 422, { ok: false, erro: 'Informe o "email".' });
+      await fila.reenviarEmail(job, para);
+      return json(res, 200, { ok: true, ...fila.publico(job) });
+    }
+
     m = /^\/videos\/([a-f0-9]{24})\.mp4$/.exec(p);
     if ((req.method === 'GET' || req.method === 'HEAD') && m) return enviarVideo(req, res, m[1]);   // o id longo é o segredo do link
+
+    m = /^\/videos\/([a-f0-9]{24})\/caderno\.pdf$/.exec(p);
+    if (req.method === 'GET' && m) {   // caderno de colorir: só para pedido que comprou o adicional
+      const job = fila.obter(m[1]);
+      if (!job || !require('./email').temCaderno(job)) return json(res, 404, { ok: false, erro: 'Caderno não disponível para este pedido.' });
+      const st = fs.statSync(cfg.CADERNO_PDF);
+      res.writeHead(200, { 'Content-Type': 'application/pdf', 'Content-Length': st.size, 'Cache-Control': 'private, max-age=86400',
+        'Content-Disposition': 'attachment; filename="caderno-de-colorir-natal.pdf"' });
+      return fs.createReadStream(cfg.CADERNO_PDF).pipe(res);
+    }
+
+    m = /^\/videos\/([a-f0-9]{24})\.jpg$/.exec(p);
+    if (req.method === 'GET' && m) {   // capa do vídeo (imagem do e-mail)
+      const job = fila.obter(m[1]);
+      const arq = job && job.status === 'pronto' ? arquivoCapa(m[1]) : '';
+      if (!arq || !fs.existsSync(arq)) return json(res, 404, { ok: false });
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=604800' });
+      return fs.createReadStream(arq).pipe(res);
+    }
 
     if (req.method === 'GET' && p === '/render.html') {
       if (!local(req)) return json(res, 404, { ok: false });
@@ -127,6 +164,9 @@ servidor.listen(cfg.PORTA, cfg.HOST, () => {
   console.log(`API de vídeo do Papai Noel em http://${cfg.HOST}:${cfg.PORTA}  (links: ${cfg.URL_PUBLICA})`);
   if (!cfg.API_KEY) console.warn('ATENÇÃO: sem API_KEY, qualquer um pode pedir vídeos. Defina API_KEY em produção.');
   if (!cfg.CHROME_PATH) console.warn('ATENÇÃO: Chrome não encontrado; defina CHROME_PATH.');
+  console.log(cfg.EMAIL_REMETENTE ? `E-mail: ${require('./email').modo()} como ${cfg.EMAIL_REMETENTE}`
+    : 'E-mail desligado (sem EMAIL_REMETENTE): a prévia de cada e-mail fica em dados/emails/.');
+  console.log(fs.existsSync(cfg.CADERNO_PDF) ? `Caderno de colorir: ${cfg.CADERNO_PDF}` : `ATENÇÃO: caderno de colorir não encontrado em ${cfg.CADERNO_PDF} (defina CADERNO_PDF).`);
   fila.iniciar();
 });
 

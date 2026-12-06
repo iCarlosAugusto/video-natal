@@ -1,0 +1,42 @@
+{{FRONT}} {
+	encode gzip
+
+	# As APIs de pagamento e de recado só liberam CORS para *.mundocentral.online. A página (index.html) chama
+	# /_pay e /_recado na própria origem e o Caddy repassa. Só as rotas que a página usa: não é um proxy aberto.
+	# Origin e Referer de tukanos.tech saem do repasse (a API de pagamento recusa origem desconhecida com 403);
+	# o IP do cliente segue em X-Forwarded-For. Para upstream HTTPS o Caddy já manda o Host certo.
+	@pay path /_pay/api/oferta/* /_pay/api/pedido /_pay/api/status/*
+	handle @pay {
+		uri strip_prefix /_pay
+		reverse_proxy https://pay.mundocentral.online {
+			header_up -Origin
+			header_up -Referer
+		}
+	}
+
+	@recado path /_recado/api/criar /_recado/api/espera
+	handle @recado {
+		uri strip_prefix /_recado
+		reverse_proxy https://recado.mundocentral.online {
+			header_up -Origin
+			header_up -Referer
+		}
+	}
+
+	# Rastreamento do funil (window.TW, funil 22): a página manda os eventos para /api/track.php da própria origem,
+	# que só existe no site principal. O Referer fica (é a página de onde veio o evento).
+	@track path /api/track.php
+	handle @track {
+		reverse_proxy https://mundocentral.online {
+			header_up -Origin
+		}
+	}
+
+	# A página do quiz (um arquivo só). Qualquer caminho cai nela, inclusive o /p/recado-papai-noel/quiz/ do <base>.
+	handle {
+		root * /srv/front
+		header Cache-Control "no-cache"
+		try_files {path} /index.html
+		file_server
+	}
+}

@@ -1,0 +1,11 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+terraform.tfvars
+.chave/
+.build/
+crash.log
+plano.tfplan
+apply.log
+apply2.log
+apply3.log

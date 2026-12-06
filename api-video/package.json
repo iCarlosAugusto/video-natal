@@ -5,13 +5,15 @@
   "description": "API que grava o vídeo completo do recado do Papai Noel a partir das respostas do quiz.",
   "main": "src/server.js",
   "scripts": {
-    "start": "node src/server.js",
-    "teste": "node scripts/teste.js"
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "teste": "node --env-file-if-exists=.env scripts/teste.js"
   },
   "engines": {
-    "node": ">=20"
+    "node": ">=22.9"
   },
   "dependencies": {
+    "@aws-sdk/client-sesv2": "^3.1185.0",
+    "nodemailer": "^6.10.1",
     "puppeteer-core": "^24.43.1"
   }
 }

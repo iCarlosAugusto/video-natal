@@ -1,6 +1,13 @@
 /* Valida e normaliza o pedido de vídeo. Mesmo formato que o quiz monta em dadosCrianca() (index.html). */
 
 const SLUG = /^[a-z0-9_-]{1,40}$/;
+// Adicionais do checkout: o quiz guarda o código da oferta (C.extras); aceita o código ou o nome (dados.json → "extras").
+const EXTRAS = { NSGA3B: 'colorir', WAJJ76: 'carta', UV89JA: 'whatsapp', R6N4WD: 'historia', SKCUZ9: 'crianca2', S9FA32: 'crianca3' };
+const NOMES_EXTRAS = new Set(Object.values(EXTRAS));
+function normalizarExtras(v) {
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.map((x) => String(x).trim()).map((x) => EXTRAS[x.toUpperCase()] || x.toLowerCase()).filter((x) => NOMES_EXTRAS.has(x)))];
+}
 const NOME = /^[\p{L}\p{M}][\p{L}\p{M}\s'’.-]*$/u;
 const FOTO_MAX = 6 * 1024 * 1024;   // ~6 MB em base64
 
@@ -50,6 +57,9 @@ function validar(corpo) {
   const callback = corpo.callback_url ? String(corpo.callback_url) : '';
   if (callback && !/^https?:\/\/\S+$/.test(callback)) erros.callback_url = 'URL inválida.';
 
+  const email = validarEmail(corpo.email);
+  if (email === false) erros.email = 'E-mail inválido.';
+
   if (Object.keys(erros).length) return { ok: false, erros };
 
   const combinados = listaDeSlugs(c.combinados, 3);
@@ -76,8 +86,17 @@ function validar(corpo) {
       r,
       referencia: texto(corpo.referencia, 100),
       callback_url: callback,
+      email: email || '',   // quem comprou: recebe o link quando o vídeo fica pronto
+      extras: normalizarExtras(corpo.extras),   // ex.: ["colorir"] → caderno de colorir anexado ao e-mail
     },
   };
 }
 
-module.exports = { validar };
+/** '' = não veio; false = inválido; string = e-mail normalizado. */
+function validarEmail(v) {
+  if (v == null || v === '') return '';
+  const e = String(v).trim().toLowerCase();
+  return e.length <= 254 && /^[^\s@<>()",;]+@[^\s@<>()",;]+\.[a-z]{2,}$/.test(e) ? e : false;
+}
+
+module.exports = { validar, validarEmail, normalizarExtras };

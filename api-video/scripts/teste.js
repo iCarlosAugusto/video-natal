@@ -10,6 +10,9 @@ const cab = { 'Content-Type': 'application/json', ...(process.env.API_KEY ? { 'x
   const pedido = {
     plano,
     referencia: 'teste-local',
+    extras: (process.env.EXTRAS_TESTE || 'NSGA3B').split(',').filter(Boolean),   // NSGA3B = caderno de colorir
+    // Com o SES ligado, só manda para EMAIL_TESTE: endereço inventado volta como rejeição e piora a reputação da conta.
+    email: process.env.EMAIL_TESTE || (process.env.EMAIL_REMETENTE ? undefined : 'cliente.teste@example.com'),
     crianca: {
       nome, genero, idade: 6,
       conquistas: ['ler', 'casa'],

@@ -22,6 +22,8 @@ async function abrirNavegador() {
   navegador = await puppeteer.launch({
     executablePath: cfg.CHROME_PATH,
     headless: true,
+    // a gravação inteira é UMA chamada ao navegador; sem placa de vídeo (servidor) leva minutos, mais que os 180 s padrão
+    protocolTimeout: cfg.TEMPO_MAX_MS + 60000,
     args: [
       '--autoplay-policy=no-user-gesture-required',
       '--disable-dev-shm-usage',
@@ -35,6 +37,7 @@ async function abrirNavegador() {
 
 function arquivoTmp(id, tipo) { return path.join(PASTA_TMP, `${id}-${tipo}.${tipo === 'video' ? 'mp4' : 'wav'}`); }
 function arquivoFinal(id) { return path.join(PASTA_VIDEOS, `${id}.mp4`); }
+function arquivoCapa(id) { return path.join(PASTA_VIDEOS, `${id}.jpg`); }
 
 /** Recebe o vídeo/áudio que a página interna envia (chamado pelo servidor). */
 function receberEntrega(id, tipo, token, req, res) {
@@ -95,6 +98,9 @@ async function renderizar(job, aoProgresso) {
     if (!fs.existsSync(v) || !fs.existsSync(a)) throw new Error('A página não entregou vídeo e áudio');
     await ffmpeg(['-y', '-loglevel', 'error', '-i', v, '-i', a, '-map', '0:v:0', '-map', '1:a:0',
       '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k', '-shortest', '-movflags', '+faststart', final]);
+    // capa para o e-mail: o Papai Noel segurando a cartinha (~1,5 s). Sem capa o e-mail sai só com o botão.
+    await ffmpeg(['-y', '-loglevel', 'error', '-ss', '1.5', '-i', final, '-frames:v', '1', '-vf', 'scale=480:-2', '-q:v', '4', arquivoCapa(id)])
+      .catch((e) => console.warn('[render] capa não gerada: ' + e.message));
     return { arquivo: final, tamanho: fs.statSync(final).size, duracao: info && info.duracao };
   } catch (e) {
     const msg = e && e.message ? e.message : String(e);
@@ -109,4 +115,4 @@ async function renderizar(job, aoProgresso) {
 
 async function fecharNavegador() { if (navegador) await navegador.close().catch(() => {}); }
 
-module.exports = { renderizar, receberEntrega, arquivoFinal, fecharNavegador, PASTA_VIDEOS };
+module.exports = { renderizar, receberEntrega, arquivoFinal, arquivoCapa, fecharNavegador, PASTA_VIDEOS };

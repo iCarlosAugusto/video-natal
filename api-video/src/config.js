@@ -31,8 +31,23 @@ module.exports = {
   PASTA_DADOS: path.resolve(process.env.PASTA_DADOS || path.join(__dirname, '..', 'dados')),
   CONCORRENCIA: Math.max(1, Number(process.env.CONCORRENCIA) || 1),
   TENTATIVAS: Math.max(1, Number(process.env.TENTATIVAS) || 2),
-  TEMPO_MAX_MS: Number(process.env.TEMPO_MAX_MS) || 10 * 60 * 1000,
+  TEMPO_MAX_MS: Number(process.env.TEMPO_MAX_MS) || 20 * 60 * 1000,   // servidor sem GPU: vídeo completo ~7 min em 2 vCPU
   DIAS_GUARDAR: Number(process.env.DIAS_GUARDAR) || 30,
   CHROME_PATH: acharChrome(),
   FFMPEG: process.env.FFMPEG || 'ffmpeg',
+
+  // E-mail pelo Amazon SES. Sem EMAIL_REMETENTE o envio fica desligado e a API só salva a prévia em dados/emails/.
+  // As credenciais vêm do jeito padrão da AWS: AWS_ACCESS_KEY_ID + AWS_SECRET_ACCESS_KEY, ~/.aws ou o papel da máquina.
+  EMAIL_REMETENTE: process.env.EMAIL_REMETENTE || '',          // ex.: Papai Noel <recado@tukanos.tech>
+  EMAIL_RESPONDER_PARA: process.env.EMAIL_RESPONDER_PARA || '', // ex.: suporte@tukanos.tech
+  AWS_REGION: process.env.AWS_REGION || 'us-east-1',           // a mesma região em que o domínio foi verificado no SES
+  SES_CONFIG_SET: process.env.SES_CONFIG_SET || '',             // opcional: configuration set (rejeições, reclamações)
+  // SMTP do SES (preferido quando preenchido): usuário e senha SMTP criados no console do SES.
+  SMTP_USUARIO: process.env.SMTP_USUARIO || '',
+  SMTP_SENHA: process.env.SMTP_SENHA || '',
+  SMTP_HOST: process.env.SMTP_HOST || `email-smtp.${process.env.AWS_REGION || 'us-east-1'}.amazonaws.com`,
+  SMTP_PORTA: Number(process.env.SMTP_PORTA) || 587,
+
+  // Caderno de colorir (adicional NSGA3B / "colorir"): vai anexado ao e-mail de quem comprou.
+  CADERNO_PDF: path.resolve(process.env.CADERNO_PDF || path.join(__dirname, '..', '..', 'caderno-colorir.pdf')),
 };

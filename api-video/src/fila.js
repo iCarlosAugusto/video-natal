@@ -3,7 +3,8 @@ const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const cfg = require('./config');
-const { renderizar, arquivoFinal } = require('./render');
+const { renderizar, arquivoFinal, arquivoCapa } = require('./render');
+const email = require('./email');
 
 const PASTA_JOBS = path.join(cfg.PASTA_DADOS, 'jobs');
 fs.mkdirSync(PASTA_JOBS, { recursive: true });
@@ -30,11 +31,15 @@ function publico(job) {
     referencia: job.entrada.referencia || undefined,
     crianca: { nome: job.entrada.crianca.nome, genero: job.entrada.crianca.genero },
     plano: job.entrada.plano,
+    extras: job.entrada.extras && job.entrada.extras.length ? job.entrada.extras : undefined,
     posicao_na_fila: job.status === 'na_fila' ? posicao(job.id) : undefined,
     video_url: pronto ? `${cfg.URL_PUBLICA}/videos/${job.id}.mp4` : undefined,
     duracao_s: job.duracao_s || undefined,
     tamanho_bytes: job.tamanho || undefined,
     erro: job.erro || undefined,
+    // e-mail mascarado: a resposta pode parar em log
+    email: job.email ? { status: job.email.status, para: mascarar(job.email.para), enviado_em: job.email.enviado_em, caderno: job.email.caderno, erro: job.email.erro }
+      : job.entrada.email ? { status: pronto ? 'enviando' : 'aguardando_video', para: mascarar(job.entrada.email) } : undefined,
     criado_em: job.criado_em,
     atualizado_em: job.atualizado_em,
   };
@@ -93,8 +98,31 @@ async function executar(job) {
     salvar(job);
     rodando--;
   }
-  if (job.status !== 'na_fila') avisar(job);
   setImmediate(processar);
+  if (job.status !== 'na_fila') notificar(job).catch((e) => console.error('[fila] aviso falhou: ' + e.message));
+}
+
+/** Vídeo pronto: e-mail para quem comprou (se veio o e-mail), depois o callback (que já leva o status do e-mail). */
+async function notificar(job) {
+  if (job.status === 'pronto' && job.entrada.email) {
+    job.email = await email.enviar(job, job.entrada.email);
+    salvar(job);
+    console.log(`[email] ${job.id}: ${job.email.status}${job.email.erro ? ' (' + job.email.erro + ')' : ''}`);
+  }
+  await avisar(job);
+}
+
+/** Reenvia o e-mail de um vídeo pronto (opcionalmente para outro endereço). */
+async function reenviarEmail(job, para) {
+  if (para) job.entrada.email = para;
+  job.email = await email.enviar(job, job.entrada.email);
+  salvar(job);
+  return job.email;
+}
+
+function mascarar(e) {
+  const [u, d] = String(e).split('@');
+  return d ? u.slice(0, 2) + '***@' + d : '';
 }
 
 function processar() {
@@ -126,6 +154,8 @@ function limpar() {
   for (const job of jobs.values()) {
     if (job.status === 'gerando' || job.status === 'na_fila' || Date.parse(job.criado_em) > limite) continue;
     fs.rm(arquivoFinal(job.id), { force: true }, () => {});
+    fs.rm(arquivoCapa(job.id), { force: true }, () => {});
+    fs.rm(path.join(cfg.PASTA_DADOS, 'emails', job.id + '.html'), { force: true }, () => {});
     fs.rm(path.join(PASTA_JOBS, job.id + '.json'), { force: true }, () => {});
     jobs.delete(job.id);
   }
@@ -137,4 +167,4 @@ function resumo() {
   return s;
 }
 
-module.exports = { iniciar, criar, obter, publico, resumo };
+module.exports = { iniciar, criar, obter, publico, resumo, reenviarEmail };

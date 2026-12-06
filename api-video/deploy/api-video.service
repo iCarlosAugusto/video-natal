@@ -1,0 +1,24 @@
+[Unit]
+Description=API de video do Papai Noel
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=recado
+Group=recado
+WorkingDirectory=/opt/api-video
+ExecStart=/usr/bin/node --env-file-if-exists=/opt/api-video/.env src/server.js
+Restart=always
+RestartSec=3
+# o Chrome pode deixar processos filhos: derruba todos ao parar
+KillMode=control-group
+TimeoutStopSec=20
+Environment=NODE_ENV=production
+NoNewPrivileges=true
+ProtectSystem=full
+PrivateTmp=true
+ReadWritePaths=/opt/api-video/dados
+
+[Install]
+WantedBy=multi-user.target
